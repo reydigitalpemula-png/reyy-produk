@@ -9,9 +9,10 @@
       --bg-start: #030712;
       --bg-mid: #08172e;
       --bg-end: #0d2342;
-      --glass-bg: rgba(13, 27, 51, 0.72);
-      --glass-strong: rgba(15, 31, 58, 0.96);
-      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-bg: rgba(16, 36, 70, 0.56);
+      --glass-strong: rgba(13, 28, 55, 0.84);
+      --glass-border: rgba(125, 211, 252, 0.32);
+      --glass-shine: rgba(255, 255, 255, 0.22);
       --primary: #7dd3fc;
       --neon: #38bdf8;
       --text: #f8fafc;
@@ -24,44 +25,66 @@
       --bg-start: #020306;
       --bg-mid: #060911;
       --bg-end: #0a0f1c;
-      --glass-bg: rgba(8, 12, 21, 0.9);
-      --glass-strong: rgba(5, 8, 15, 0.98);
-      --glass-border: rgba(148, 163, 184, 0.12);
+      --glass-bg: rgba(12, 19, 34, 0.64);
+      --glass-strong: rgba(7, 11, 20, 0.88);
+      --glass-border: rgba(186, 214, 255, 0.22);
+      --glass-shine: rgba(255, 255, 255, 0.14);
       --text: #eef2f7;
       --muted: #7b8798;
     }
 
     body.darkmode-deep .user-header-bar {
-      background: linear-gradient(145deg, rgba(9, 13, 23, 0.96), rgba(4, 6, 12, 0.98));
-      border-color: rgba(148, 163, 184, 0.14);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(125, 211, 252, 0.16), transparent 52%),
+        linear-gradient(145deg, rgba(16, 25, 44, 0.72), rgba(7, 11, 20, 0.82));
+      border-color: rgba(186, 214, 255, 0.24);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
+    body.darkmode-deep .glass,
     body.darkmode-deep .product-card {
-      background: linear-gradient(165deg, rgba(10, 15, 26, 0.94), rgba(5, 8, 15, 0.97));
-      border-color: rgba(148, 163, 184, 0.11);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
+        linear-gradient(160deg, rgba(16, 25, 44, 0.68), rgba(7, 11, 20, 0.78));
+      border-color: rgba(186, 214, 255, 0.18);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     body.darkmode-deep .welcome-card,
     body.darkmode-deep .banner-media-card,
     body.darkmode-deep .profile-hero-card {
-      background: linear-gradient(145deg, rgba(13, 20, 36, 0.92), rgba(6, 9, 17, 0.96));
-      border-color: rgba(148, 163, 184, 0.14);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.16), transparent 55%),
+        linear-gradient(145deg, rgba(18, 28, 49, 0.72), rgba(8, 13, 24, 0.82));
+      border-color: rgba(186, 214, 255, 0.24);
+    }
+
+    body.darkmode-deep .feature-half-box {
+      background:
+        linear-gradient(180deg, rgba(22, 35, 62, 0.72), rgba(8, 14, 27, 0.82));
+      border-color: rgba(186, 214, 255, 0.28);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     body.darkmode-deep .input,
     body.darkmode-deep .textarea,
-    body.darkmode-deep select.select {
-      background: rgba(3, 5, 10, 0.92);
-      border-color: rgba(148, 163, 184, 0.16);
+    body.darkmode-deep .glass-dropdown-trigger {
+      background: rgba(8, 13, 24, 0.68);
+      border-color: rgba(186, 214, 255, 0.24);
+    }
+
+    body.darkmode-deep .glass-dropdown-menu {
+      background: linear-gradient(155deg, rgba(15, 24, 42, 0.92), rgba(7, 11, 20, 0.96));
+      border-color: rgba(186, 214, 255, 0.32);
     }
 
     body.darkmode-deep .side-drawer-panel {
-      background: rgba(5, 8, 15, 0.99);
-      border-right-color: rgba(148, 163, 184, 0.14);
+      background: linear-gradient(160deg, rgba(14, 22, 39, 0.86), rgba(7, 11, 20, 0.94));
+      border-right-color: rgba(186, 214, 255, 0.22);
     }
 
     body.darkmode-deep .orb {
-      opacity: 0.14;
+      opacity: 0.22;
     }
 
     * {
@@ -97,7 +120,7 @@
       filter: blur(70px);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.3;
+      opacity: 0.36;
       transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
     }
@@ -114,22 +137,30 @@
       overflow-x: hidden;
     }
 
+    #page-user {
+      padding-top: 82px;
+    }
+
     .glass {
-      background: var(--glass-bg);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(125, 211, 252, 0.14), transparent 55%),
+        linear-gradient(155deg, rgba(24, 51, 96, 0.62), rgba(9, 20, 41, 0.68));
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
       border: 1px solid var(--glass-border);
       border-radius: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44), inset 0 1px 0 var(--glass-shine);
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
     }
 
     .glass-blur {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
     }
 
     .glass-hover:hover {
       border-color: var(--primary);
-      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 18px 42px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .page { display: none; max-width: 100%; overflow-x: hidden; }
@@ -142,30 +173,33 @@
       gap: 8px;
       padding: 10px 16px;
       border-radius: 12px;
-      border: 1px solid var(--glass-border);
-      background: rgba(125, 211, 252, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: rgba(16, 36, 70, 0.58);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
       color: var(--text);
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
       transition: background 0.18s ease, border-color 0.18s ease;
       text-decoration: none;
     }
     .btn:hover:not(:disabled) {
       border-color: var(--primary);
-      background: rgba(125, 211, 252, 0.22);
+      background: rgba(56, 189, 248, 0.24);
     }
     .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { cursor: not-allowed; filter: none; }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--neon));
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.92), rgba(56, 189, 248, 0.88));
       color: #02101f;
-      border: none;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 22px rgba(56, 189, 248, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
     .btn-danger {
-      background: rgba(248, 113, 113, 0.18);
+      background: rgba(248, 113, 113, 0.22);
       border-color: rgba(248, 113, 113, 0.45);
       color: #fecaca;
     }
@@ -193,31 +227,24 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(5, 13, 28, 0.78);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      background: rgba(8, 19, 39, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--text);
       font-size: 0.94rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
     .input:focus, .textarea:focus {
       border-color: var(--neon);
+      background: rgba(11, 25, 50, 0.76);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
     .input[readonly], .textarea[readonly] {
-      opacity: 0.82;
+      opacity: 0.84;
       cursor: not-allowed;
-    }
-
-    select.select {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(5, 13, 28, 0.78);
-      color: var(--text);
-      font-size: 0.94rem;
-      outline: none;
     }
 
     .role-glass-group {
@@ -230,10 +257,10 @@
       width: 100%;
       padding: 14px 16px;
       border-radius: 16px;
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      background: linear-gradient(135deg, rgba(16, 33, 62, 0.68), rgba(8, 17, 34, 0.78));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: linear-gradient(135deg, rgba(20, 42, 79, 0.64), rgba(9, 19, 38, 0.76));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: var(--text);
       font-size: 0.98rem;
       font-weight: 700;
@@ -242,17 +269,17 @@
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 20px rgba(0, 0, 0, 0.34);
       transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
     .role-glass-option:hover {
-      border-color: rgba(125, 211, 252, 0.5);
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(15, 29, 55, 0.85));
+      border-color: rgba(125, 211, 252, 0.52);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(15, 29, 55, 0.84));
     }
     .role-glass-option.active {
       border-color: var(--primary);
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(99, 102, 241, 0.22));
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.24));
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
       color: var(--primary);
     }
     .role-glass-radio {
@@ -296,22 +323,25 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: 14px;
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      background: rgba(15, 28, 52, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      background: rgba(14, 30, 58, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: var(--text);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px rgba(0, 0, 0, 0.26);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
     .glass-dropdown-trigger:hover, .glass-dropdown.open .glass-dropdown-trigger {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+      background: rgba(20, 42, 79, 0.82);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .glass-dropdown-menu {
       position: absolute;
@@ -321,9 +351,11 @@
       z-index: 600;
       padding: 6px;
       border-radius: 16px;
-      background: rgba(10, 21, 41, 0.98);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.72);
+      background: linear-gradient(155deg, rgba(18, 38, 72, 0.9), rgba(8, 18, 36, 0.95));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       display: none;
       flex-direction: column;
       gap: 4px;
@@ -334,9 +366,9 @@
       padding: 10px 12px;
       border-radius: 11px;
       border: 1px solid transparent;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.02);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -346,13 +378,14 @@
       transition: background 0.16s ease, border-color 0.16s ease;
     }
     .glass-dropdown-option:hover {
-      background: rgba(125, 211, 252, 0.14);
-      border-color: rgba(125, 211, 252, 0.25);
+      background: rgba(125, 211, 252, 0.16);
+      border-color: rgba(125, 211, 252, 0.28);
     }
     .glass-dropdown-option.active {
-      background: linear-gradient(135deg, rgba(125, 211, 252, 0.24), rgba(129, 140, 248, 0.24));
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.26), rgba(99, 102, 241, 0.24));
       border-color: var(--primary);
       color: var(--primary);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
     .radio-ring {
       width: 16px;
@@ -384,8 +417,11 @@
     .file-box-card {
       padding: 14px;
       border-radius: 14px;
-      background: rgba(5, 13, 28, 0.72);
-      border: 1px solid rgba(125, 211, 252, 0.24);
+      background: rgba(10, 24, 48, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -457,26 +493,52 @@
     }
     .nav-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
 
+    /* Kotak paling atas dibuat lebih menarik dengan aksen glass & glow */
     .user-header-sticky {
-      position: sticky;
-      top: 10px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
       z-index: 500;
-      margin-bottom: 16px;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
     }
     .user-header-bar {
+      position: relative;
+      pointer-events: auto;
+      max-width: 1220px;
+      width: calc(100% - 36px);
+      margin: 10px auto 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 15px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(16, 33, 62, 0.94), rgba(8, 17, 34, 0.96));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(125, 211, 252, 0.26);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 13px 16px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(125, 211, 252, 0.24), transparent 52%),
+        radial-gradient(circle at 92% 100%, rgba(56, 189, 248, 0.16), transparent 55%),
+        linear-gradient(135deg, rgba(22, 48, 92, 0.74), rgba(9, 20, 41, 0.8));
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.48),
+        0 0 24px rgba(56, 189, 248, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+    }
+    .user-header-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.07) 50%, transparent 80%);
+      pointer-events: none;
     }
     .user-header-left {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -484,18 +546,19 @@
     }
     .user-avatar-ring {
       position: relative;
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       padding: 2px;
-      background: linear-gradient(135deg, var(--primary), #6366f1);
+      background: linear-gradient(135deg, #bae6fd, var(--neon), #6366f1);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
       flex-shrink: 0;
     }
     .user-avatar-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: rgba(6, 15, 32, 0.96);
+      background: rgba(6, 15, 32, 0.94);
       display: grid;
       place-items: center;
       font-weight: 800;
@@ -513,24 +576,28 @@
       border-radius: 50%;
       background: var(--success);
       border: 2px solid #081122;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
     }
     .user-greeting-sub {
       font-size: 0.66rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--neon);
+      color: var(--primary);
     }
     .user-greeting-name {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--text);
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
     .user-header-actions {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -541,18 +608,22 @@
       width: 40px;
       height: 40px;
       border-radius: 14px;
-      border: 1px solid rgba(125, 211, 252, 0.24);
-      background: rgba(15, 29, 55, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      background: rgba(15, 31, 60, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--text);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
     .icon-circle-btn:hover, .icon-circle-btn.active {
       border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.22);
+      background: rgba(56, 189, 248, 0.26);
       color: var(--primary);
+      transform: translateY(-1px);
     }
     .info-unread-dot {
       position: absolute;
@@ -569,7 +640,9 @@
     .side-drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 16, 0.72);
+      background: rgba(2, 6, 16, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 9600;
       display: none;
       justify-content: flex-start;
@@ -579,9 +652,11 @@
       width: 285px;
       max-width: 84vw;
       height: 100%;
-      background: rgba(9, 19, 38, 0.98);
-      border-right: 1px solid rgba(125, 211, 252, 0.28);
-      box-shadow: 20px 0 50px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(160deg, rgba(16, 34, 66, 0.86), rgba(7, 15, 31, 0.94));
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border-right: 1px solid rgba(125, 211, 252, 0.3);
+      box-shadow: 20px 0 50px rgba(0, 0, 0, 0.65), inset -1px 0 0 rgba(255, 255, 255, 0.14);
       padding: 20px 16px;
       display: flex;
       flex-direction: column;
@@ -594,7 +669,7 @@
       justify-content: space-between;
       gap: 10px;
       padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .side-drawer-brand {
       display: flex;
@@ -619,8 +694,8 @@
       width: 34px;
       height: 34px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text);
       font-size: 1.1rem;
       cursor: pointer;
@@ -628,13 +703,13 @@
       place-items: center;
     }
     .side-drawer-nav { display: flex; flex-direction: column; gap: 8px; }
-    .side-drawer-divider { height: 1px; background: rgba(255, 255, 255, 0.1); margin: 4px 0; }
+    .side-drawer-divider { height: 1px; background: rgba(255, 255, 255, 0.12); margin: 4px 0; }
     .side-nav-btn {
       width: 100%;
       padding: 12px 14px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(13, 27, 51, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      background: rgba(15, 31, 59, 0.58);
       color: var(--text);
       font-weight: 700;
       font-size: 0.92rem;
@@ -647,12 +722,12 @@
     }
     .side-nav-btn:hover, .side-nav-btn.active {
       border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.2);
+      background: rgba(56, 189, 248, 0.22);
       color: var(--primary);
     }
     .side-nav-btn.role-switch {
       border-color: rgba(125, 211, 252, 0.34);
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.16);
       color: var(--primary);
     }
 
@@ -660,8 +735,10 @@
       padding: 10px;
       margin-bottom: 14px;
       overflow: hidden;
-      background: linear-gradient(145deg, rgba(16, 33, 62, 0.85), rgba(8, 17, 34, 0.92));
-      border-color: rgba(125, 211, 252, 0.28);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(125, 211, 252, 0.16), transparent 55%),
+        linear-gradient(145deg, rgba(20, 43, 82, 0.64), rgba(9, 20, 40, 0.72));
+      border-color: rgba(125, 211, 252, 0.32);
     }
     .banner-media-frame {
       position: relative;
@@ -669,8 +746,8 @@
       height: 175px;
       border-radius: 15px;
       overflow: hidden;
-      background: rgba(4, 11, 24, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(6, 15, 32, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -692,43 +769,75 @@
       gap: 6px;
       padding: 14px;
       text-align: center;
-      background: linear-gradient(125deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.16), rgba(6, 15, 32, 0.92));
+      background: linear-gradient(125deg, rgba(14, 165, 233, 0.24), rgba(99, 102, 241, 0.18), rgba(6, 15, 32, 0.8));
     }
 
     .welcome-card {
       padding: 20px 22px;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.13) 55%, rgba(12, 24, 46, 0.8));
-      border-color: rgba(125, 211, 252, 0.34);
+      margin-bottom: 14px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(125, 211, 252, 0.24), transparent 52%),
+        linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.14) 55%, rgba(12, 25, 48, 0.68));
+      border-color: rgba(125, 211, 252, 0.36);
     }
     .welcome-title { font-size: 1.45rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
     .welcome-sub { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
 
+    /* Tombol PRODUK TERBARU & SEMUA PRODUK dengan font besar tegas */
     .dual-feature-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      align-items: stretch;
     }
     .feature-half-box {
-      padding: 14px 16px;
-      border-radius: 16px;
+      width: 100%;
+      min-height: 62px;
+      padding: 0;
+      border-radius: 18px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(125, 211, 252, 0.16), transparent 65%),
+        linear-gradient(180deg, rgba(16, 36, 72, 0.72), rgba(8, 20, 42, 0.82));
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .feature-half-box:hover {
+      border-color: var(--primary);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(125, 211, 252, 0.26), transparent 65%),
+        linear-gradient(180deg, rgba(24, 52, 98, 0.8), rgba(11, 27, 55, 0.88));
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .feature-half-box:active {
+      transform: scale(0.98);
+    }
+    .feature-half-inner {
+      width: 100%;
+      padding: 15px 12px;
+      border-radius: 17px;
+      background: transparent;
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 54px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: linear-gradient(135deg, rgba(16, 33, 62, 0.86), rgba(9, 19, 38, 0.92));
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      font-weight: 900;
+      font-size: 1.05rem;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      transition: color 0.18s ease;
     }
-    .feature-half-box:hover {
-      border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.18);
+    .feature-half-box:hover .feature-half-inner {
       color: var(--primary);
     }
 
@@ -757,16 +866,18 @@
       justify-content: space-between;
       gap: 10px;
       min-width: 0;
-      background: linear-gradient(165deg, rgba(16, 33, 62, 0.82), rgba(9, 19, 38, 0.88));
-      border: 1px solid rgba(125, 211, 252, 0.2);
+      background:
+        radial-gradient(circle at 80% 0%, rgba(125, 211, 252, 0.1), transparent 55%),
+        linear-gradient(165deg, rgba(20, 42, 79, 0.64), rgba(9, 20, 40, 0.74));
+      border: 1px solid rgba(125, 211, 252, 0.26);
     }
 
     .product-thumb-wrap {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      background: rgba(4, 12, 26, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(6, 15, 32, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .product-thumb { width: 100%; height: 125px; object-fit: cover; display: block; }
     .thumb-pill {
@@ -786,8 +897,8 @@
     .card-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 9px; }
     .cat-label { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--neon); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wish-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 8px;
       color: var(--primary);
       padding: 4px;
@@ -822,10 +933,10 @@
       color: #a7f3d0;
       border: 1px solid rgba(52, 211, 153, 0.4);
     }
-    .stock-tag.out { background: rgba(127, 29, 29, 0.6); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.35); }
+    .stock-tag.out { background: rgba(127, 29, 29, 0.55); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.35); }
 
     .card-actions { display: flex; gap: 6px; }
-    .btn-detail { flex: 1; padding: 7px 8px; font-size: 0.78rem; background: rgba(15, 28, 52, 0.82); border-color: rgba(255, 255, 255, 0.22); }
+    .btn-detail { flex: 1; padding: 7px 8px; font-size: 0.78rem; background: rgba(15, 28, 52, 0.68); border-color: rgba(255, 255, 255, 0.24); }
     .btn-buy-modern { flex: 1.2; padding: 7px 8px; font-size: 0.78rem; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #ffffff; border: none; box-shadow: 0 6px 22px rgba(56, 189, 248, 0.3); }
     .btn-buy-modern.is-disabled { background: linear-gradient(135deg, #273449, #1e293b); color: rgba(226, 232, 240, 0.45); box-shadow: none; opacity: 0.5; pointer-events: none; }
 
@@ -837,7 +948,7 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(13, 27, 51, 0.88));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(13, 27, 51, 0.74));
     }
     .profile-identity { display: flex; align-items: center; gap: 14px; }
     .profile-avatar {
@@ -846,7 +957,7 @@
       border-radius: 16px;
       object-fit: cover;
       border: 2px solid var(--primary);
-      background: rgba(5, 13, 28, 0.85);
+      background: rgba(5, 13, 28, 0.72);
       display: grid;
       place-items: center;
       font-weight: 800;
@@ -866,7 +977,7 @@
       color: var(--primary);
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .info-row-item {
       display: flex;
@@ -874,7 +985,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 11px 4px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       font-size: 0.92rem;
     }
     .info-row-item:last-child { border-bottom: none; }
@@ -886,8 +997,10 @@
       width: 100%;
       padding: 14px 16px;
       border-radius: 15px;
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      background: rgba(6, 15, 32, 0.75);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: rgba(10, 24, 48, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--text);
       font-weight: 700;
       font-size: 0.92rem;
@@ -896,15 +1009,16 @@
       gap: 12px;
       cursor: pointer;
       text-align: left;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .account-action-btn:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.16); }
+    .account-action-btn:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.18); }
     .action-icon-box {
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(125, 211, 252, 0.3);
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.32);
       color: var(--primary);
       display: grid;
       place-items: center;
@@ -917,7 +1031,9 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 16, 0.76);
+      background: rgba(2, 6, 16, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       z-index: 9500;
       display: none;
       align-items: center;
@@ -927,8 +1043,8 @@
     .modal-backdrop.show { display: flex; }
     .modal-backdrop.blurred-bg {
       background: rgba(2, 6, 16, 0.52);
-      backdrop-filter: blur(7px);
-      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .modal-box {
       width: 100%;
@@ -936,14 +1052,16 @@
       max-height: 86vh;
       overflow-y: auto;
       padding: 24px;
-      background: var(--glass-strong);
-      border: 1px solid rgba(125, 211, 252, 0.3);
+      background: linear-gradient(155deg, rgba(18, 38, 72, 0.86), rgba(8, 18, 36, 0.92));
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid rgba(125, 211, 252, 0.34);
       border-radius: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     .channel-btn { width: 100%; padding: 13px 16px; border-radius: 14px; font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; }
     .channel-wa { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #ffffff; border: none; }
-    .channel-tg { background: rgba(15, 28, 52, 0.78); border: 1px solid rgba(255, 255, 255, 0.22); color: var(--text); }
+    .channel-tg { background: rgba(15, 28, 52, 0.72); border: 1px solid rgba(255, 255, 255, 0.24); color: var(--text); }
 
     .info-modal-header {
       display: flex;
@@ -952,36 +1070,38 @@
       gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
     }
     .info-modal-title-wrap { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 800; color: var(--text); }
     .bell-amber { color: #fbbf24; width: 22px; height: 22px; flex-shrink: 0; }
 
     .broadcast-box-frame {
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      border: 1px solid rgba(125, 211, 252, 0.26);
       border-radius: 16px;
       padding: 10px;
-      background: rgba(4, 9, 19, 0.65);
+      background: rgba(6, 14, 29, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       max-height: 330px;
       overflow-y: auto;
     }
     .broadcast-item {
       padding: 12px 14px;
       border-radius: 13px;
-      background: rgba(8, 16, 32, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(13, 28, 55, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.2);
       margin-bottom: 9px;
       cursor: pointer;
       transition: border-color 0.18s ease, background 0.18s ease;
     }
     .broadcast-item:last-child { margin-bottom: 0; }
-    .broadcast-item:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.1); }
+    .broadcast-item:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.14); }
     .broadcast-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .broadcast-detail-card {
-      border: 1px solid rgba(125, 211, 252, 0.28);
+      border: 1px solid rgba(125, 211, 252, 0.3);
       border-radius: 15px;
       padding: 14px;
-      background: rgba(5, 12, 25, 0.82);
+      background: rgba(7, 17, 36, 0.72);
       margin-bottom: 12px;
     }
 
@@ -990,8 +1110,10 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      background: rgba(15, 29, 55, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      background: rgba(15, 29, 55, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--text);
       font-size: 1.1rem;
       font-weight: 800;
@@ -1007,9 +1129,11 @@
       min-width: 175px;
       padding: 6px;
       border-radius: 14px;
-      background: rgba(9, 19, 38, 0.99);
-      border: 1px solid rgba(125, 211, 252, 0.34);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
+      background: linear-gradient(155deg, rgba(16, 35, 66, 0.9), rgba(8, 17, 34, 0.95));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       display: none;
       flex-direction: column;
       gap: 4px;
@@ -1027,9 +1151,9 @@
       text-align: left;
       cursor: pointer;
     }
-    .dots-menu-item:hover { background: rgba(56, 189, 248, 0.16); color: var(--primary); }
+    .dots-menu-item:hover { background: rgba(56, 189, 248, 0.18); color: var(--primary); }
     .dots-menu-item.danger { color: #fca5a5; }
-    .dots-menu-item.danger:hover { background: rgba(248, 113, 113, 0.18); color: #fecaca; }
+    .dots-menu-item.danger:hover { background: rgba(248, 113, 113, 0.2); color: #fecaca; }
 
     #page-admin,
     #page-admin main {
@@ -1059,8 +1183,10 @@
       justify-content: space-between;
       padding: 8px 12px;
       border-radius: 12px;
-      background: rgba(4, 11, 24, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(7, 17, 36, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(125, 211, 252, 0.24);
       font-size: 0.82rem;
       min-width: 0;
     }
@@ -1069,7 +1195,7 @@
 
     .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin-top: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); text-align: left; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); text-align: left; }
     th { color: var(--primary); font-weight: 700; }
 
     .badge {
@@ -1078,11 +1204,11 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 700;
-      background: rgba(125, 211, 252, 0.16);
+      background: rgba(125, 211, 252, 0.18);
       color: var(--primary);
-      border: 1px solid rgba(125, 211, 252, 0.3);
+      border: 1px solid rgba(125, 211, 252, 0.34);
     }
-    .badge-out { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+    .badge-out { background: rgba(248, 113, 113, 0.18); color: #fca5a5; border-color: rgba(248, 113, 113, 0.38); }
 
     .music-wrapper {
       position: fixed;
@@ -1103,7 +1229,10 @@
     .music-drawer {
       margin: 0 10px 8px;
       padding: 15px 16px;
-      background: rgba(10, 21, 42, 0.98);
+      background: linear-gradient(155deg, rgba(16, 35, 68, 0.88), rgba(7, 16, 33, 0.94));
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid rgba(125, 211, 252, 0.32);
       border-radius: 20px;
       max-height: 340px;
       overflow-y: auto;
@@ -1115,8 +1244,8 @@
     .music-tab-btn {
       padding: 9px 10px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 28, 52, 0.78);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      background: rgba(14, 29, 55, 0.64);
       color: var(--text);
       font-weight: 700;
       font-size: 0.88rem;
@@ -1134,12 +1263,12 @@
       gap: 12px;
       padding: 10px 12px;
       border-radius: 14px;
-      background: rgba(5, 13, 28, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(8, 19, 39, 0.62);
+      border: 1px solid rgba(125, 211, 252, 0.16);
       cursor: pointer;
       transition: background 0.18s ease, border-color 0.18s ease;
     }
-    .track-item:hover, .track-item.playing { background: rgba(56, 189, 248, 0.18); border-color: var(--primary); }
+    .track-item:hover, .track-item.playing { background: rgba(56, 189, 248, 0.2); border-color: var(--primary); }
     .track-info { min-width: 0; flex: 1; }
     .track-name { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .track-sub { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1149,11 +1278,17 @@
     .music-dock {
       width: 100%;
       padding: 14px 18px;
-      background: var(--glass-strong);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(125, 211, 252, 0.16), transparent 55%),
+        linear-gradient(135deg, rgba(18, 38, 72, 0.78), rgba(8, 18, 36, 0.86));
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border-top: 1px solid rgba(125, 211, 252, 0.32);
       border-radius: 22px 22px 0 0;
       border-left: none;
       border-right: none;
       border-bottom: none;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       display: flex;
       align-items: center;
       gap: 14px;
@@ -1190,8 +1325,10 @@
       z-index: 9999;
       padding: 13px 18px;
       border-radius: 14px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-strong);
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      background: linear-gradient(135deg, rgba(16, 35, 68, 0.9), rgba(8, 18, 36, 0.95));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       font-weight: 600;
       font-size: 0.9rem;
       opacity: 0;
@@ -1207,6 +1344,8 @@
       position: fixed;
       inset: 0;
       background: rgba(3, 7, 18, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 9990;
       display: none;
       align-items: center;
@@ -1229,12 +1368,15 @@
       .sidebar .btn { width: 100%; padding: 9px 10px; font-size: 0.8rem; justify-content: center; }
     }
     @media (max-width: 640px) {
-      .user-header-bar { padding: 10px 12px; gap: 8px; }
-      .user-avatar-ring { width: 40px; height: 40px; }
-      .user-greeting-name { font-size: 1rem; }
+      #page-user { padding-top: 72px; }
+      .user-header-bar { width: calc(100% - 24px); margin: 8px auto 0; padding: 11px 13px; gap: 8px; border-radius: 22px; }
+      .user-avatar-ring { width: 42px; height: 42px; }
+      .user-greeting-name { font-size: 1.04rem; }
       .user-header-actions { gap: 6px; }
       .icon-circle-btn { width: 36px; height: 36px; border-radius: 12px; }
       .banner-media-frame { height: 155px; }
+      .feature-half-box { min-height: 58px; border-radius: 17px; }
+      .feature-half-inner { padding: 13px 8px; font-size: 0.96rem; letter-spacing: 0.03em; border-radius: 16px; }
       .music-drawer { max-height: 310px; padding: 12px 14px; }
       .music-drawer .track-list { max-height: 135px; }
     }
@@ -1459,12 +1601,12 @@
         </div>
 
         <div class="dual-feature-row">
-          <div class="glass glass-blur feature-half-box" onclick="scrollToSection('home-latest-section')">
-            <span>produk terbaru</span>
-          </div>
-          <div class="glass glass-blur feature-half-box" onclick="showUserTab('katalog')">
-            <span>semua produk -&gt;</span>
-          </div>
+          <button type="button" class="feature-half-box" onclick="scrollToSection('home-latest-section')">
+            <span class="feature-half-inner">PRODUK TERBARU</span>
+          </button>
+          <button type="button" class="feature-half-box" onclick="showUserTab('katalog')">
+            <span class="feature-half-inner">SEMUA PRODUK</span>
+          </button>
         </div>
 
         <div id="home-latest-section" class="section-title">
@@ -1483,7 +1625,7 @@
           <input id="catalog-search" class="input" style="flex:1;min-width:220px;" placeholder="Cari nama atau deskripsi produk..." oninput="renderUserCatalog()" />
 
           <div class="glass-dropdown" id="catalog-cat-dropdown">
-            <button type="button" class="glass-dropdown-trigger" onclick="toggleCategoryDropdown(event)">
+            <button type="button" class="glass-dropdown-trigger" onclick="toggleGlassDropdown(event, 'catalog-cat-dropdown')">
               <span id="catalog-cat-label">Semua Kategori</span>
               <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
@@ -1559,7 +1701,7 @@
 
           <div class="glass profile-section-card">
             <div class="profile-section-heading">
-              <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               <span>Pengaturan Akun</span>
             </div>
 
@@ -1628,6 +1770,16 @@
         </div>
       </nav>
 
+      <div class="glass glass-blur banner-media-card">
+        <div class="banner-media-frame" id="admin-top-banner-media">
+          <div class="banner-default-placeholder">
+            <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--neon);">BANNER MEDIA</span>
+            <strong class="brand-text" translate="no" style="font-size:1.25rem;color:var(--text);">REYY PRODUK</strong>
+            <span style="font-size:0.8rem;color:var(--muted);">Banner aktif tampil untuk semua role (owner, admin, user).</span>
+          </div>
+        </div>
+      </div>
+
       <div class="admin-layout">
         <aside class="glass sidebar">
           <button type="button" class="btn btn-primary" id="adm-nav-stats" onclick="showAdminTab('stats')">Statistik</button>
@@ -1648,7 +1800,7 @@
           </div>
 
           <div id="admin-tab-products" style="display:none;">
-            <div class="glass" style="padding:20px;margin-bottom:18px;">
+            <div class="glass" style="padding:20px;margin-bottom:18px;overflow:visible;position:relative;z-index:30;">
               <h3 style="color:var(--primary);margin-bottom:14px;" id="prod-form-title">Tambah Produk Baru</h3>
               <form id="product-form">
                 <input type="hidden" id="prod-id" />
@@ -1656,20 +1808,46 @@
                   <div class="field"><label>Nama Produk</label><input class="input" id="prod-title" required placeholder="Contoh: Alight Motion Pro" /></div>
                   <div class="field">
                     <label>Kategori</label>
-                    <select class="select" id="prod-category">
-                      <option value="APK Premium">APK Premium</option>
-                      <option value="Akun Game">Akun Game</option>
-                      <option value="Akun Premium">Akun Premium</option>
-                      <option value="Produk Digital Lainnya">Produk Digital Lainnya</option>
-                    </select>
+                    <input type="hidden" id="prod-category" value="APK Premium" />
+                    <div class="glass-dropdown" id="prod-cat-dropdown" style="width:100%;z-index:420;">
+                      <button type="button" class="glass-dropdown-trigger" onclick="toggleGlassDropdown(event, 'prod-cat-dropdown')">
+                        <span id="prod-cat-label">APK Premium</span>
+                        <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                      </button>
+                      <div class="glass-dropdown-menu" id="prod-cat-menu">
+                        <button type="button" class="glass-dropdown-option active" data-val="APK Premium" onclick="chooseProductCategory('APK Premium')">
+                          <span>APK Premium</span><span class="radio-ring"></span>
+                        </button>
+                        <button type="button" class="glass-dropdown-option" data-val="Akun Game" onclick="chooseProductCategory('Akun Game')">
+                          <span>Akun Game</span><span class="radio-ring"></span>
+                        </button>
+                        <button type="button" class="glass-dropdown-option" data-val="Akun Premium" onclick="chooseProductCategory('Akun Premium')">
+                          <span>Akun Premium</span><span class="radio-ring"></span>
+                        </button>
+                        <button type="button" class="glass-dropdown-option" data-val="Produk Digital Lainnya" onclick="chooseProductCategory('Produk Digital Lainnya')">
+                          <span>Produk Digital Lainnya</span><span class="radio-ring"></span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                   <div class="field"><label>Harga (IDR)</label><input class="input" type="number" id="prod-price" min="0" required placeholder="15000" /></div>
                   <div class="field">
                     <label>Status Ketersediaan</label>
-                    <select class="select" id="prod-status">
-                      <option value="Tersedia">Tersedia</option>
-                      <option value="Habis">Habis</option>
-                    </select>
+                    <input type="hidden" id="prod-status" value="Tersedia" />
+                    <div class="glass-dropdown" id="prod-status-dropdown" style="width:100%;z-index:410;">
+                      <button type="button" class="glass-dropdown-trigger" onclick="toggleGlassDropdown(event, 'prod-status-dropdown')">
+                        <span id="prod-status-label">Tersedia</span>
+                        <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                      </button>
+                      <div class="glass-dropdown-menu" id="prod-status-menu">
+                        <button type="button" class="glass-dropdown-option active" data-val="Tersedia" onclick="chooseProductStatus('Tersedia')">
+                          <span>Tersedia</span><span class="radio-ring"></span>
+                        </button>
+                        <button type="button" class="glass-dropdown-option" data-val="Habis" onclick="chooseProductStatus('Habis')">
+                          <span>Habis</span><span class="radio-ring"></span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div class="field"><label>Deskripsi Produk</label><textarea class="textarea" rows="2" id="prod-desc" required placeholder="Detail fitur, masa aktif, garansi..."></textarea></div>
@@ -1691,7 +1869,7 @@
               </form>
             </div>
 
-            <div class="glass" style="padding:20px;">
+            <div class="glass" style="padding:20px;position:relative;z-index:10;">
               <h3 style="color:var(--primary);">Daftar Produk</h3>
               <div class="table-wrap">
                 <table>
@@ -1910,10 +2088,101 @@
       btn.innerHTML = isPass ? EYE_OFF_SVG : EYE_OPEN_SVG;
     }
 
+    function fallbackHashHex(inputStr) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < inputStr.length; i++) {
+        const ch = inputStr.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= ch + i;
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).repeat(4);
+    }
+
     async function hashPassword(password, salt = 'reyy_salt_v1') {
-      const enc = new TextEncoder().encode(salt + ':' + password);
-      const buf = await crypto.subtle.digest('SHA-256', enc);
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      const raw = salt + ':' + password;
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const enc = new TextEncoder().encode(raw);
+          const buf = await window.crypto.subtle.digest('SHA-256', enc);
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (_) {}
+      return fallbackHashHex(raw);
+    }
+
+    function createDefaultDB(ownerHash, userHash) {
+      return {
+        users: [
+          { id: 1, username: OWNER_CONFIG.username, displayName: 'iReyy', passwordPlain: OWNER_CONFIG.initialPass, avatar: '', pin: '', themeMode: 'default', passwordHash: ownerHash, role: 'owner', status: 'active', createdAt: new Date().toISOString() },
+          { id: 2, username: 'pembeli_demo', displayName: 'Pembeli Demo', passwordPlain: 'user123', avatar: '', pin: '', themeMode: 'default', passwordHash: userHash, role: 'user', status: 'active', createdAt: new Date().toISOString() }
+        ],
+        products: [
+          {
+            id: 1,
+            title: 'Alight Motion Pro 1 Tahun',
+            category: 'APK Premium',
+            description: 'Akses fitur pro penuh, bebas watermark, ekspor XML & preset tanpa batas.',
+            price: 25000,
+            stockStatus: 'Tersedia',
+            isPopular: true,
+            image: DEFAULT_PROD_IMG,
+            createdAt: Date.now() - 40000
+          },
+          {
+            id: 2,
+            title: 'Akun Game Sultan Rank Tinggi',
+            category: 'Akun Game',
+            description: 'Akun terawat, skin lengkap, login aman, siap pakai setelah transaksi.',
+            price: 150000,
+            stockStatus: 'Tersedia',
+            isPopular: true,
+            image: DEFAULT_PROD_IMG,
+            createdAt: Date.now() - 30000
+          },
+          {
+            id: 3,
+            title: 'Canva Pro Team 1 Bulan',
+            category: 'Akun Premium',
+            description: 'Desain grafis profesional, background remover, dan jutaan elemen premium.',
+            price: 12000,
+            stockStatus: 'Tersedia',
+            isPopular: false,
+            image: DEFAULT_PROD_IMG,
+            createdAt: Date.now() - 20000
+          },
+          {
+            id: 4,
+            title: 'Paket Template & Preset Reels',
+            category: 'Produk Digital Lainnya',
+            description: 'Koleksi template video & transisi modern untuk konten kreator.',
+            price: 35000,
+            stockStatus: 'Habis',
+            isPopular: true,
+            image: DEFAULT_PROD_IMG,
+            createdAt: Date.now() - 10000
+          }
+        ],
+        tracks: [],
+        favorites: [],
+        wishlist: [],
+        announcements: [],
+        settings: {
+          siteName: 'REYY PRODUK',
+          logo: '',
+          bannerUrl: '',
+          bannerType: '',
+          whatsapp: '6281234567890',
+          telegram: 'reyyproduk',
+          primaryColor: '#7dd3fc',
+          neonColor: '#38bdf8',
+          bgStart: '#030712',
+          bgEnd: '#0d2342',
+          storeInfo: PERMANENT_WELCOME_TEXT
+        }
+      };
     }
 
     async function initDatabase() {
@@ -1925,77 +2194,9 @@
       }
       const ownerHash = await hashPassword(OWNER_CONFIG.initialPass);
 
-      if (!db || typeof db !== 'object') {
+      if (!db || typeof db !== 'object' || !Array.isArray(db.users)) {
         const userHash = await hashPassword('user123');
-        db = {
-          users: [
-            { id: 1, username: OWNER_CONFIG.username, displayName: 'iReyy', passwordPlain: OWNER_CONFIG.initialPass, avatar: '', pin: '', themeMode: 'default', passwordHash: ownerHash, role: 'owner', status: 'active', createdAt: new Date().toISOString() },
-            { id: 2, username: 'pembeli_demo', displayName: 'Pembeli Demo', passwordPlain: 'user123', avatar: '', pin: '', themeMode: 'default', passwordHash: userHash, role: 'user', status: 'active', createdAt: new Date().toISOString() }
-          ],
-          products: [
-            {
-              id: 1,
-              title: 'Alight Motion Pro 1 Tahun',
-              category: 'APK Premium',
-              description: 'Akses fitur pro penuh, bebas watermark, ekspor XML & preset tanpa batas.',
-              price: 25000,
-              stockStatus: 'Tersedia',
-              isPopular: true,
-              image: DEFAULT_PROD_IMG,
-              createdAt: Date.now() - 40000
-            },
-            {
-              id: 2,
-              title: 'Akun Game Sultan Rank Tinggi',
-              category: 'Akun Game',
-              description: 'Akun terawat, skin lengkap, login aman, siap pakai setelah transaksi.',
-              price: 150000,
-              stockStatus: 'Tersedia',
-              isPopular: true,
-              image: DEFAULT_PROD_IMG,
-              createdAt: Date.now() - 30000
-            },
-            {
-              id: 3,
-              title: 'Canva Pro Team 1 Bulan',
-              category: 'Akun Premium',
-              description: 'Desain grafis profesional, background remover, dan jutaan elemen premium.',
-              price: 12000,
-              stockStatus: 'Tersedia',
-              isPopular: false,
-              image: DEFAULT_PROD_IMG,
-              createdAt: Date.now() - 20000
-            },
-            {
-              id: 4,
-              title: 'Paket Template & Preset Reels',
-              category: 'Produk Digital Lainnya',
-              description: 'Koleksi template video & transisi modern untuk konten kreator.',
-              price: 35000,
-              stockStatus: 'Habis',
-              isPopular: true,
-              image: DEFAULT_PROD_IMG,
-              createdAt: Date.now() - 10000
-            }
-          ],
-          tracks: [],
-          favorites: [],
-          wishlist: [],
-          announcements: [],
-          settings: {
-            siteName: 'REYY PRODUK',
-            logo: '',
-            bannerUrl: '',
-            bannerType: '',
-            whatsapp: '6281234567890',
-            telegram: 'reyyproduk',
-            primaryColor: '#7dd3fc',
-            neonColor: '#38bdf8',
-            bgStart: '#030712',
-            bgEnd: '#0d2342',
-            storeInfo: PERMANENT_WELCOME_TEXT
-          }
-        };
+        db = createDefaultDB(ownerHash, userHash);
         saveDB(db);
       } else {
         if (!Array.isArray(db.favorites)) db.favorites = [];
@@ -2009,22 +2210,45 @@
           ...(db.settings || {}),
           storeInfo: PERMANENT_WELCOME_TEXT
         };
+
+        const seenIds = new Set();
+        let maxId = 0;
+        for (const u of db.users) {
+          if (Number.isFinite(Number(u?.id)) && Number(u.id) > maxId) {
+            maxId = Number(u.id);
+          }
+        }
+
         db.users = (db.users || []).map((u) => {
+          let uid = Number(u?.id);
+          if (!Number.isFinite(uid) || uid <= 0 || seenIds.has(uid)) {
+            maxId += 1;
+            uid = maxId;
+          }
+          seenIds.add(uid);
+
           const base = {
-            displayName: u.username,
+            displayName: u.displayName || u.username || `User ${uid}`,
+            username: String(u.username || `user_${uid}`).trim(),
             passwordPlain: u.passwordPlain || '',
             avatar: '',
             pin: '',
             themeMode: u.themeMode === 'dark' ? 'dark' : 'default',
-            lastSeenAnnouncementAt: 0,
-            ...u
+            lastSeenAnnouncementAt: Number(u.lastSeenAnnouncementAt) || 0,
+            role: u.role || 'user',
+            status: u.status || 'active',
+            createdAt: u.createdAt || new Date().toISOString(),
+            ...u,
+            id: uid
           };
-          if (base.role === 'owner' || base.id === 1) {
+
+          if (base.role === 'owner' || uid === 1) {
             return {
               ...base,
               username: OWNER_CONFIG.username,
               passwordPlain: OWNER_CONFIG.initialPass,
               passwordHash: ownerHash,
+              role: 'owner',
               status: 'active'
             };
           }
@@ -2037,9 +2261,17 @@
 
     function getDB() {
       try {
-        return JSON.parse(localStorage.getItem(DB_KEY) || '{}');
+        const parsed = JSON.parse(localStorage.getItem(DB_KEY) || '{}');
+        if (!parsed || typeof parsed !== 'object') return {};
+        if (!Array.isArray(parsed.users)) parsed.users = [];
+        if (!Array.isArray(parsed.products)) parsed.products = [];
+        if (!Array.isArray(parsed.tracks)) parsed.tracks = [];
+        if (!Array.isArray(parsed.favorites)) parsed.favorites = [];
+        if (!Array.isArray(parsed.wishlist)) parsed.wishlist = [];
+        if (!Array.isArray(parsed.announcements)) parsed.announcements = [];
+        return parsed;
       } catch (_) {
-        return {};
+        return { users: [], products: [], tracks: [], favorites: [], wishlist: [], announcements: [] };
       }
     }
 
@@ -2055,20 +2287,43 @@
 
     function getSession() {
       try {
-        return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+        const saved = localStorage.getItem(SESSION_KEY);
+        if (saved) return JSON.parse(saved);
+        const legacy = sessionStorage.getItem(SESSION_KEY);
+        if (legacy) {
+          localStorage.setItem(SESSION_KEY, legacy);
+          return JSON.parse(legacy);
+        }
+        return null;
       } catch (_) {
         return null;
       }
     }
 
-    function setSession(user) { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ userId: user.id, role: user.role })); }
-    function clearSession() { sessionStorage.removeItem(SESSION_KEY); }
+    function setSession(user) {
+      const payload = JSON.stringify({ userId: Number(user.id), role: user.role, savedAt: Date.now() });
+      try {
+        localStorage.setItem(SESSION_KEY, payload);
+      } catch (_) {}
+      try {
+        sessionStorage.setItem(SESSION_KEY, payload);
+      } catch (_) {}
+    }
+
+    function clearSession() {
+      try {
+        localStorage.removeItem(SESSION_KEY);
+      } catch (_) {}
+      try {
+        sessionStorage.removeItem(SESSION_KEY);
+      } catch (_) {}
+    }
 
     function getActiveAuthenticatedUser() {
       const sess = getSession();
       if (!sess) return null;
       const db = getDB();
-      return (db.users || []).find((u) => u.id === sess.userId && u.status === 'active') || null;
+      return (db.users || []).find((u) => Number(u.id) === Number(sess.userId) && u.status === 'active') || null;
     }
 
     function isStaffRole(user) {
@@ -2157,23 +2412,29 @@
       dot.classList.toggle('show', !!(latest && latest.createdAt > seenAt));
     }
 
-    function renderHomeBannerMedia(settings) {
-      const frame = document.getElementById('home-banner-media');
-      if (!frame) return;
+    function buildBannerMediaMarkup(settings) {
       const safeBanner = sanitizeMediaUrl(settings.bannerUrl, '');
       if (safeBanner && settings.bannerType === 'video') {
-        frame.innerHTML = `<video src="${safeBanner}" autoplay loop muted playsinline></video>`;
-      } else if (safeBanner) {
-        frame.innerHTML = `<img src="${safeBanner}" alt="Banner Media" />`;
-      } else {
-        frame.innerHTML = `
-          <div class="banner-default-placeholder">
-            <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--neon);">BANNER MEDIA (FOTO • GIF • VIDEO)</span>
-            <strong class="brand-text" translate="no" style="font-size:1.25rem;color:var(--text);">${escapeHTML(settings.siteName || 'REYY PRODUK')}</strong>
-            <span style="font-size:0.8rem;color:var(--muted);">Atur media banner di menu Pengaturan &amp; Info.</span>
-          </div>
-        `;
+        return `<video src="${safeBanner}" autoplay loop muted playsinline></video>`;
       }
+      if (safeBanner) {
+        return `<img src="${safeBanner}" alt="Banner Media" />`;
+      }
+      return `
+        <div class="banner-default-placeholder">
+          <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--neon);">BANNER MEDIA (FOTO • GIF • VIDEO)</span>
+          <strong class="brand-text" translate="no" style="font-size:1.25rem;color:var(--text);">${escapeHTML(settings.siteName || 'REYY PRODUK')}</strong>
+          <span style="font-size:0.8rem;color:var(--muted);">Atur media banner di menu Pengaturan &amp; Info.</span>
+        </div>
+      `;
+    }
+
+    function renderHomeBannerMedia(settings) {
+      const markup = buildBannerMediaMarkup(settings || {});
+      ['home-banner-media', 'admin-top-banner-media'].forEach((id) => {
+        const frame = document.getElementById(id);
+        if (frame) frame.innerHTML = markup;
+      });
     }
 
     function applySettings() {
@@ -2213,7 +2474,8 @@
       if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
     }
 
-    let previousPage = 'page-user';
+    let currentUserTab = 'beranda';
+    let lastProductReturnState = { pageId: 'page-user', tab: 'beranda', scrollY: 0 };
     let isKeyboardOpen = false;
     let keyboardSyncRaf = null;
 
@@ -2255,8 +2517,9 @@
       syncMusicBarToViewport();
     }
 
-    function goPage(pageId) {
+    function goPage(pageId, opts = {}) {
       closeUserDotsPopover();
+      closeAllGlassDropdowns();
       const currentUser = getActiveAuthenticatedUser();
 
       if (pageId === 'page-admin') {
@@ -2283,24 +2546,45 @@
         refreshAnnouncementDot(currentUser);
       }
 
-      const activeNow = document.querySelector('.page.active');
-      if (activeNow && activeNow.id !== pageId && pageId !== 'page-detail') {
-        previousPage = activeNow.id;
-      }
-
       document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'));
       document.getElementById(pageId).classList.add('active');
       updateMusicBarVisibility(pageId);
-      window.scrollTo(0, 0);
+
+      if (typeof opts.scrollY === 'number') {
+        window.scrollTo(0, opts.scrollY);
+      } else {
+        window.scrollTo(0, 0);
+      }
     }
 
-    function backFromDetail() { goPage(previousPage || 'page-user'); }
+    function backFromDetail() {
+      const targetPage = lastProductReturnState.pageId || 'page-user';
+      const targetTab = lastProductReturnState.tab || 'beranda';
+      const targetScrollY = Number(lastProductReturnState.scrollY) || 0;
+
+      if (targetPage === 'page-user') {
+        showUserTab(targetTab);
+        goPage('page-user', { scrollY: targetScrollY });
+      } else {
+        goPage(targetPage, { scrollY: targetScrollY });
+      }
+    }
 
     let selectedCatalogCategory = 'Semua';
 
-    function toggleCategoryDropdown(ev) {
+    function closeAllGlassDropdowns(exceptId = null) {
+      document.querySelectorAll('.glass-dropdown.open').forEach((dd) => {
+        if (!exceptId || dd.id !== exceptId) dd.classList.remove('open');
+      });
+    }
+
+    function toggleGlassDropdown(ev, dropdownId) {
       ev.stopPropagation();
-      document.getElementById('catalog-cat-dropdown').classList.toggle('open');
+      const dd = document.getElementById(dropdownId);
+      if (!dd) return;
+      const willOpen = !dd.classList.contains('open');
+      closeAllGlassDropdowns(dropdownId);
+      dd.classList.toggle('open', willOpen);
     }
 
     function chooseCategory(val) {
@@ -2313,9 +2597,28 @@
       renderUserCatalog();
     }
 
+    function chooseProductCategory(val) {
+      document.getElementById('prod-category').value = val;
+      document.getElementById('prod-cat-label').textContent = val;
+      document.querySelectorAll('#prod-cat-menu .glass-dropdown-option').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.val === val);
+      });
+      document.getElementById('prod-cat-dropdown').classList.remove('open');
+    }
+
+    function chooseProductStatus(val) {
+      document.getElementById('prod-status').value = val;
+      document.getElementById('prod-status-label').textContent = val;
+      document.querySelectorAll('#prod-status-menu .glass-dropdown-option').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.val === val);
+      });
+      document.getElementById('prod-status-dropdown').classList.remove('open');
+    }
+
     document.addEventListener('click', (e) => {
-      const dd = document.getElementById('catalog-cat-dropdown');
-      if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+      document.querySelectorAll('.glass-dropdown.open').forEach((dd) => {
+        if (!dd.contains(e.target)) dd.classList.remove('open');
+      });
 
       const pop = document.getElementById('user-dots-popover');
       if (pop && pop.classList.contains('open') && !pop.contains(e.target) && !e.target.closest('.dots-action-btn')) {
@@ -2330,7 +2633,7 @@
       const password = document.getElementById('login-password').value;
       const db = getDB();
       const hash = await hashPassword(password);
-      const user = (db.users || []).find((u) => u.username.toLowerCase() === username.toLowerCase());
+      const user = (db.users || []).find((u) => String(u.username || '').toLowerCase() === username.toLowerCase());
       setLoading(false);
 
       if (!user || user.passwordHash !== hash) {
@@ -2374,14 +2677,19 @@
       }
 
       const db = getDB();
-      if ((db.users || []).some((u) => u.username.toLowerCase() === username.toLowerCase())) {
+      if (!Array.isArray(db.users)) db.users = [];
+      if (db.users.some((u) => String(u.username || '').toLowerCase() === username.toLowerCase())) {
         showToast('Username sudah digunakan pengguna lain!', 'error');
         return;
       }
 
       setLoading(true);
       const passwordHash = await hashPassword(password);
-      const nextId = (db.users || []).reduce((max, u) => Math.max(max, u.id), 0) + 1;
+      const nextId = db.users.reduce((max, u) => {
+        const n = Number(u?.id);
+        return Number.isFinite(n) && n > max ? n : max;
+      }, 0) + 1;
+
       const savedTheme = localStorage.getItem(THEME_PREF_KEY) === 'dark' ? 'dark' : 'default';
       db.users.push({
         id: nextId,
@@ -2397,11 +2705,16 @@
         lastSeenAnnouncementAt: Date.now(),
         createdAt: new Date().toISOString()
       });
-      saveDB(db);
+
+      const saved = saveDB(db);
       setLoading(false);
+      if (!saved) return;
+
+      renderAdminUsers();
+      refreshAdminAll();
 
       e.target.reset();
-      showToast('Pendaftaran berhasil! Silakan login.', 'success');
+      showToast('Pendaftaran berhasil! Akun sudah masuk ke database pengguna.', 'success');
       goPage('page-login');
     });
 
@@ -2438,7 +2751,7 @@
       const sess = getSession();
       if (sess) {
         const db = getDB();
-        const idx = (db.users || []).findIndex((u) => u.id === sess.userId);
+        const idx = (db.users || []).findIndex((u) => Number(u.id) === Number(sess.userId));
         if (idx >= 0) {
           db.users[idx].themeMode = modeVal;
           saveDB(db);
@@ -2544,7 +2857,7 @@
       const db = getDB();
       const sess = getSession();
       if (sess) {
-        const uIdx = (db.users || []).findIndex((u) => u.id === sess.userId);
+        const uIdx = (db.users || []).findIndex((u) => Number(u.id) === Number(sess.userId));
         if (uIdx >= 0) {
           db.users[uIdx].lastSeenAnnouncementAt = Date.now();
           saveDB(db);
@@ -2776,7 +3089,7 @@
       const activeUser = getActiveAuthenticatedUser();
       if (!activeUser) return;
       const db = getDB();
-      const idx = (db.users || []).findIndex((u) => u.id === activeUser.id);
+      const idx = (db.users || []).findIndex((u) => Number(u.id) === Number(activeUser.id));
       if (idx < 0) return;
 
       let toastMsg = '';
@@ -2796,7 +3109,7 @@
           showToast('Username 3-25 karakter (huruf, angka, _, ., -).', 'error');
           return;
         }
-        if (db.users.some((u, i) => i !== idx && u.username.toLowerCase() === val.toLowerCase())) {
+        if (db.users.some((u, i) => i !== idx && String(u.username || '').toLowerCase() === val.toLowerCase())) {
           showToast('Username sudah dipakai!', 'error');
           return;
         }
@@ -2824,10 +3137,12 @@
       if (!saveDB(db)) return;
       closeAccountModal();
       renderUserProfile();
+      renderAdminUsers();
       if (toastMsg) showToast(toastMsg, 'success');
     });
 
     function showUserTab(tab) {
+      currentUserTab = tab;
       renderUserProfile();
       ['beranda', 'katalog', 'musik', 'wishlist', 'profil'].forEach((t) => {
         document.getElementById(`user-tab-${t}`).style.display = t === tab ? 'block' : 'none';
@@ -2968,6 +3283,15 @@
     function openProductDetail(id) {
       const p = (getDB().products || []).find((item) => item.id === id);
       if (!p) return;
+
+      const activePageEl = document.querySelector('.page.active');
+      const fromPageId = activePageEl ? activePageEl.id : 'page-user';
+      lastProductReturnState = {
+        pageId: fromPageId === 'page-detail' ? 'page-user' : fromPageId,
+        tab: currentUserTab || 'beranda',
+        scrollY: window.scrollY || window.pageYOffset || 0
+      };
+
       const isAvail = p.stockStatus === 'Tersedia';
       const safeImg = sanitizeMediaUrl(p.image, DEFAULT_PROD_IMG);
       document.getElementById('detail-content').innerHTML = `
@@ -2994,6 +3318,7 @@
 
     function showAdminTab(tab) {
       closeUserDotsPopover();
+      closeAllGlassDropdowns();
       if (!isStaffRole(getActiveAuthenticatedUser())) {
         showToast('Akses ditolak!', 'error');
         return;
@@ -3009,6 +3334,7 @@
 
     function openUserPreviewFromAdmin() {
       closeUserDotsPopover();
+      closeAllGlassDropdowns();
       applySavedThemeMode(false);
       const user = getActiveAuthenticatedUser();
       if (user) {
@@ -3023,11 +3349,12 @@
 
     function refreshAdminAll() {
       const db = getDB();
-      const regularUsers = (db.users || []).filter((u) => u.role === 'user');
+      renderHomeBannerMedia(db.settings || {});
+      const allUsers = db.users || [];
       const available = (db.products || []).filter((p) => p.stockStatus === 'Tersedia').length;
       const categories = new Set((db.products || []).map((p) => p.category)).size;
 
-      document.getElementById('stat-users').textContent = regularUsers.length;
+      document.getElementById('stat-users').textContent = allUsers.length;
       document.getElementById('stat-products').textContent = (db.products || []).length;
       document.getElementById('stat-available').textContent = available;
       document.getElementById('stat-categories').textContent = categories;
@@ -3122,9 +3449,9 @@
       if (!p) return;
       document.getElementById('prod-id').value = p.id;
       document.getElementById('prod-title').value = p.title;
-      document.getElementById('prod-category').value = p.category;
+      chooseProductCategory(p.category || 'APK Premium');
       document.getElementById('prod-price').value = p.price;
-      document.getElementById('prod-status').value = p.stockStatus;
+      chooseProductStatus(p.stockStatus || 'Tersedia');
       document.getElementById('prod-desc').value = p.description;
       document.getElementById('prod-popular').checked = !!p.isPopular;
       document.getElementById('prod-form-title').textContent = `Edit Produk #${p.id}`;
@@ -3145,6 +3472,8 @@
     function resetProductForm() {
       document.getElementById('product-form').reset();
       document.getElementById('prod-id').value = '';
+      chooseProductCategory('APK Premium');
+      chooseProductStatus('Tersedia');
       document.getElementById('prod-form-title').textContent = 'Tambah Produk Baru';
       document.getElementById('prod-submit-btn').textContent = 'Simpan Produk';
     }
@@ -3237,7 +3566,7 @@
       if (!isOwnerRole(actor)) return;
 
       const db = getDB();
-      const target = (db.users || []).find((u) => u.id === targetUserId);
+      const target = (db.users || []).find((u) => Number(u.id) === Number(targetUserId));
       if (!target || target.role === 'owner') return;
 
       if (activeDotsUserId === targetUserId) {
@@ -3268,10 +3597,10 @@
       }
 
       const db = getDB();
-      const target = (db.users || []).find((u) => u.id === targetUserId);
+      const target = (db.users || []).find((u) => Number(u.id) === Number(targetUserId));
       if (!target || target.role === 'owner') return;
 
-      db.users = (db.users || []).filter((u) => u.id !== targetUserId);
+      db.users = (db.users || []).filter((u) => Number(u.id) !== Number(targetUserId));
       saveDB(db);
       renderAdminUsers();
       refreshAdminAll();
@@ -3294,7 +3623,7 @@
       }
 
       const db = getDB();
-      const target = (db.users || []).find((u) => u.id === targetUserId);
+      const target = (db.users || []).find((u) => Number(u.id) === Number(targetUserId));
       if (!target || target.role === 'owner') return;
 
       activeAccountMode = 'role';
@@ -3331,7 +3660,7 @@
       if (chosenRole !== 'owner' && chosenRole !== 'admin') return;
 
       const db = getDB();
-      const idx = db.users.findIndex((u) => u.id === targetUserId);
+      const idx = db.users.findIndex((u) => Number(u.id) === Number(targetUserId));
       if (idx < 0 || db.users[idx].role === 'owner') return;
 
       db.users[idx].role = chosenRole;
@@ -3342,12 +3671,14 @@
     }
 
     function renderAdminUsers() {
+      const tbody = document.getElementById('admin-users-tbody');
+      if (!tbody) return;
       const actor = getActiveAuthenticatedUser();
       const actorIsOwner = isOwnerRole(actor);
-      const q = (document.getElementById('user-search').value || '').toLowerCase().trim();
-      const users = (getDB().users || []).filter((u) => !q || u.username.toLowerCase().includes(q));
+      const q = (document.getElementById('user-search')?.value || '').toLowerCase().trim();
+      const users = (getDB().users || []).filter((u) => !q || String(u.username || '').toLowerCase().includes(q));
 
-      document.getElementById('admin-users-tbody').innerHTML = users.map((u) => {
+      tbody.innerHTML = users.map((u) => {
         let actionCell = '<span style="color:var(--muted);font-size:0.8rem;">-</span>';
         if (u.role === 'owner') {
           actionCell = '<span style="color:var(--muted);font-size:0.8rem;">Akun Owner</span>';
@@ -3361,24 +3692,28 @@
           actionCell = `<button type="button" class="btn btn-sm" onclick="toggleUserStatus(${u.id})">${u.status === 'active' ? 'Suspend' : 'Aktifkan'}</button>`;
         }
 
+        const joinDate = u.createdAt
+          ? new Date(u.createdAt).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' })
+          : '-';
+
         return `
           <tr>
-            <td translate="no">#${u.id}</td>
-            <td translate="no"><b>${escapeHTML(u.username)}</b></td>
-            <td translate="no">${escapeHTML(u.role)}</td>
-            <td translate="no">${new Date(u.createdAt).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' })}</td>
-            <td><span class="badge ${u.status === 'active' ? '' : 'badge-out'}" translate="no">${escapeHTML(u.status)}</span></td>
+            <td translate="no">#${escapeHTML(String(u.id))}</td>
+            <td translate="no"><b>${escapeHTML(u.username || '-')}</b></td>
+            <td translate="no">${escapeHTML(u.role || 'user')}</td>
+            <td translate="no">${escapeHTML(joinDate)}</td>
+            <td><span class="badge ${u.status === 'active' ? '' : 'badge-out'}" translate="no">${escapeHTML(u.status || 'active')}</span></td>
             <td>${actionCell}</td>
           </tr>
         `;
-      }).join('');
+      }).join('') || '<tr><td colspan="6" style="color:var(--muted);">Belum ada data pengguna.</td></tr>';
     }
 
     function toggleUserStatus(userId) {
       if (!isStaffRole(getActiveAuthenticatedUser())) return;
       const db = getDB();
       db.users = (db.users || []).map((u) => {
-        if (u.id === userId && u.role !== 'owner') {
+        if (Number(u.id) === Number(userId) && u.role !== 'owner') {
           return { ...u, status: u.status === 'active' ? 'suspended' : 'active' };
         }
         return u;
