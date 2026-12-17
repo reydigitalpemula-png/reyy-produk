@@ -1,0 +1,3829 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-visual" />
+  <title>REYY PRODUK — Digital Store</title>
+  <style>
+    :root {
+      --bg-start: #030712;
+      --bg-mid: #08172e;
+      --bg-end: #0d2342;
+      --glass-bg: rgba(13, 27, 51, 0.72);
+      --glass-strong: rgba(15, 31, 58, 0.96);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --primary: #7dd3fc;
+      --neon: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #34d399;
+      --danger: #f87171;
+    }
+
+    body.darkmode-deep {
+      --bg-start: #020306;
+      --bg-mid: #060911;
+      --bg-end: #0a0f1c;
+      --glass-bg: rgba(8, 12, 21, 0.9);
+      --glass-strong: rgba(5, 8, 15, 0.98);
+      --glass-border: rgba(148, 163, 184, 0.12);
+      --text: #eef2f7;
+      --muted: #7b8798;
+    }
+
+    body.darkmode-deep .user-header-bar {
+      background: linear-gradient(145deg, rgba(9, 13, 23, 0.96), rgba(4, 6, 12, 0.98));
+      border-color: rgba(148, 163, 184, 0.14);
+    }
+
+    body.darkmode-deep .product-card {
+      background: linear-gradient(165deg, rgba(10, 15, 26, 0.94), rgba(5, 8, 15, 0.97));
+      border-color: rgba(148, 163, 184, 0.11);
+    }
+
+    body.darkmode-deep .welcome-card,
+    body.darkmode-deep .banner-media-card,
+    body.darkmode-deep .profile-hero-card {
+      background: linear-gradient(145deg, rgba(13, 20, 36, 0.92), rgba(6, 9, 17, 0.96));
+      border-color: rgba(148, 163, 184, 0.14);
+    }
+
+    body.darkmode-deep .input,
+    body.darkmode-deep .textarea,
+    body.darkmode-deep select.select {
+      background: rgba(3, 5, 10, 0.92);
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+
+    body.darkmode-deep .side-drawer-panel {
+      background: rgba(5, 8, 15, 0.99);
+      border-right-color: rgba(148, 163, 184, 0.14);
+    }
+
+    body.darkmode-deep .orb {
+      opacity: 0.14;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: auto;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #030712;
+    }
+
+    body {
+      min-height: 100dvh;
+      max-width: 100%;
+      color: var(--text);
+      background-color: #030712;
+      background-image: linear-gradient(150deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+      background-attachment: scroll;
+      overflow-x: hidden;
+      padding-bottom: 148px;
+      -webkit-overflow-scrolling: touch;
+      transition: color 0.2s ease;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+    }
+    .orb-1 { width: 280px; height: 280px; background: var(--neon); top: -70px; left: -70px; }
+    .orb-2 { width: 320px; height: 320px; background: #0284c7; bottom: 80px; right: -80px; }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
+    }
+
+    .glass-blur {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .glass-hover:hover {
+      border-color: var(--primary);
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.2);
+    }
+
+    .page { display: none; max-width: 100%; overflow-x: hidden; }
+    .page.active { display: block; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: rgba(125, 211, 252, 0.12);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(125, 211, 252, 0.22);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { cursor: not-allowed; filter: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--neon));
+      color: #02101f;
+      border: none;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+    }
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.18);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+    .btn-sm { padding: 8px 12px; font-size: 0.84rem; border-radius: 11px; }
+
+    .svg-icon {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+    .svg-icon-fill {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      stroke: none;
+      display: block;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 13, 28, 0.78);
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input:focus, .textarea:focus {
+      border-color: var(--neon);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    .input[readonly], .textarea[readonly] {
+      opacity: 0.82;
+      cursor: not-allowed;
+    }
+
+    select.select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 13, 28, 0.78);
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .role-glass-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    .role-glass-option {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      background: linear-gradient(135deg, rgba(16, 33, 62, 0.68), rgba(8, 17, 34, 0.78));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .role-glass-option:hover {
+      border-color: rgba(125, 211, 252, 0.5);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(15, 29, 55, 0.85));
+    }
+    .role-glass-option.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(99, 102, 241, 0.22));
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      color: var(--primary);
+    }
+    .role-glass-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(226, 232, 240, 0.55);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .role-glass-option.active .role-glass-radio {
+      border-color: var(--primary);
+    }
+    .role-glass-option.active .role-glass-radio::after {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .catalog-filter-bar {
+      position: relative;
+      z-index: 250;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      overflow: visible;
+    }
+
+    .glass-dropdown {
+      position: relative;
+      min-width: 225px;
+      z-index: 260;
+    }
+    .glass-dropdown-trigger {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: rgba(15, 28, 52, 0.9);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-dropdown-trigger:hover, .glass-dropdown.open .glass-dropdown-trigger {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    .glass-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 600;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(10, 21, 41, 0.98);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.72);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .glass-dropdown.open .glass-dropdown-menu { display: flex; }
+    .glass-dropdown-option {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .glass-dropdown-option:hover {
+      background: rgba(125, 211, 252, 0.14);
+      border-color: rgba(125, 211, 252, 0.25);
+    }
+    .glass-dropdown-option.active {
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.24), rgba(129, 140, 248, 0.24));
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .radio-ring {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .glass-dropdown-option.active .radio-ring { border-color: var(--primary); }
+    .glass-dropdown-option.active .radio-ring::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+
+    .file-upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .file-box-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(5, 13, 28, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .file-box-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .file-box-card input[type="file"] {
+      font-size: 0.82rem;
+      color: var(--muted);
+      width: 100%;
+    }
+
+    .password-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-box .input { padding-right: 42px; }
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: rgba(226, 232, 240, 0.78);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: color 0.2s ease;
+    }
+    .eye-btn:hover { color: var(--primary); }
+    .eye-btn svg { width: 18px; height: 18px; }
+
+    .hero { padding: 42px 26px; text-align: center; margin-top: 24px; }
+    .brand-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #031120;
+      background: linear-gradient(135deg, var(--primary), var(--neon));
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+      overflow: hidden;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .auth-card { max-width: 440px; margin: 28px auto; padding: 28px; }
+
+    .topbar {
+      position: relative;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
+
+    .user-header-sticky {
+      position: sticky;
+      top: 10px;
+      z-index: 500;
+      margin-bottom: 16px;
+    }
+    .user-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(16, 33, 62, 0.94), rgba(8, 17, 34, 0.96));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .user-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .user-avatar-ring {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      flex-shrink: 0;
+    }
+    .user-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: rgba(6, 15, 32, 0.96);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--primary);
+      overflow: hidden;
+    }
+    .user-avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .user-online-dot {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--success);
+      border: 2px solid #081122;
+    }
+    .user-greeting-sub {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--neon);
+    }
+    .user-greeting-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-circle-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      background: rgba(15, 29, 55, 0.88);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .icon-circle-btn:hover, .icon-circle-btn.active {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--primary);
+    }
+    .info-unread-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon);
+      display: none;
+    }
+    .info-unread-dot.show { display: block; }
+
+    .side-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.72);
+      z-index: 9600;
+      display: none;
+      justify-content: flex-start;
+    }
+    .side-drawer-backdrop.open { display: flex; }
+    .side-drawer-panel {
+      width: 285px;
+      max-width: 84vw;
+      height: 100%;
+      background: rgba(9, 19, 38, 0.98);
+      border-right: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 20px 0 50px rgba(0, 0, 0, 0.65);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .side-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .side-drawer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .side-drawer-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--neon));
+      color: #031120;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .side-drawer-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .side-drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .side-drawer-nav { display: flex; flex-direction: column; gap: 8px; }
+    .side-drawer-divider { height: 1px; background: rgba(255, 255, 255, 0.1); margin: 4px 0; }
+    .side-nav-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(13, 27, 51, 0.72);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .side-nav-btn:hover, .side-nav-btn.active {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--primary);
+    }
+    .side-nav-btn.role-switch {
+      border-color: rgba(125, 211, 252, 0.34);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+    }
+
+    .banner-media-card {
+      padding: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(16, 33, 62, 0.85), rgba(8, 17, 34, 0.92));
+      border-color: rgba(125, 211, 252, 0.28);
+    }
+    .banner-media-frame {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: rgba(4, 11, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .banner-media-frame img,
+    .banner-media-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .banner-default-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px;
+      text-align: center;
+      background: linear-gradient(125deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.16), rgba(6, 15, 32, 0.92));
+    }
+
+    .welcome-card {
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.13) 55%, rgba(12, 24, 46, 0.8));
+      border-color: rgba(125, 211, 252, 0.34);
+    }
+    .welcome-title { font-size: 1.45rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .welcome-sub { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+
+    .dual-feature-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .feature-half-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 54px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(16, 33, 62, 0.86), rgba(9, 19, 38, 0.92));
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .feature-half-box:hover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-products {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      background: linear-gradient(165deg, rgba(16, 33, 62, 0.82), rgba(9, 19, 38, 0.88));
+      border: 1px solid rgba(125, 211, 252, 0.2);
+    }
+
+    .product-thumb-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(4, 12, 26, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .product-thumb { width: 100%; height: 125px; object-fit: cover; display: block; }
+    .thumb-pill {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: rgba(14, 165, 233, 0.34);
+      color: #e0f2fe;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+    }
+
+    .card-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 9px; }
+    .cat-label { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--neon); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wish-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      color: var(--primary);
+      padding: 4px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .wish-btn:hover, .wish-btn.active { background: rgba(56, 189, 248, 0.22); border-color: var(--primary); }
+
+    .prod-name { font-size: 0.96rem; font-weight: 800; margin: 4px 0; color: var(--text); line-height: 1.25; }
+    .prod-desc {
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-stock-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .price { font-size: 0.95rem; font-weight: 800; color: var(--primary); }
+
+    .stock-tag {
+      padding: 3px 8px;
+      border-radius: 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.22);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .stock-tag.out { background: rgba(127, 29, 29, 0.6); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.35); }
+
+    .card-actions { display: flex; gap: 6px; }
+    .btn-detail { flex: 1; padding: 7px 8px; font-size: 0.78rem; background: rgba(15, 28, 52, 0.82); border-color: rgba(255, 255, 255, 0.22); }
+    .btn-buy-modern { flex: 1.2; padding: 7px 8px; font-size: 0.78rem; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #ffffff; border: none; box-shadow: 0 6px 22px rgba(56, 189, 248, 0.3); }
+    .btn-buy-modern.is-disabled { background: linear-gradient(135deg, #273449, #1e293b); color: rgba(226, 232, 240, 0.45); box-shadow: none; opacity: 0.5; pointer-events: none; }
+
+    .profile-wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .profile-hero-card {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(13, 27, 51, 0.88));
+    }
+    .profile-identity { display: flex; align-items: center; gap: 14px; }
+    .profile-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: rgba(5, 13, 28, 0.85);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary);
+      overflow: hidden;
+    }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .profile-section-card { padding: 20px; }
+    .profile-section-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .info-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.92rem;
+    }
+    .info-row-item:last-child { border-bottom: none; }
+    .info-row-left { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+    .info-row-val { font-weight: 700; color: var(--text); text-align: right; }
+
+    .account-action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .account-action-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 15px;
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      background: rgba(6, 15, 32, 0.75);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .account-action-btn:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.16); }
+    .action-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .profile-logout-wrap { padding-top: 4px; }
+    .profile-logout-btn { width: 100%; padding: 13px 18px; border-radius: 15px; font-size: 0.95rem; font-weight: 700; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.76);
+      z-index: 9500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-backdrop.blurred-bg {
+      background: rgba(2, 6, 16, 0.52);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px;
+      background: var(--glass-strong);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .channel-btn { width: 100%; padding: 13px 16px; border-radius: 14px; font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; }
+    .channel-wa { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #ffffff; border: none; }
+    .channel-tg { background: rgba(15, 28, 52, 0.78); border: 1px solid rgba(255, 255, 255, 0.22); color: var(--text); }
+
+    .info-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .info-modal-title-wrap { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 800; color: var(--text); }
+    .bell-amber { color: #fbbf24; width: 22px; height: 22px; flex-shrink: 0; }
+
+    .broadcast-box-frame {
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      padding: 10px;
+      background: rgba(4, 9, 19, 0.65);
+      max-height: 330px;
+      overflow-y: auto;
+    }
+    .broadcast-item {
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: rgba(8, 16, 32, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .broadcast-item:last-child { margin-bottom: 0; }
+    .broadcast-item:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.1); }
+    .broadcast-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .broadcast-detail-card {
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 15px;
+      padding: 14px;
+      background: rgba(5, 12, 25, 0.82);
+      margin-bottom: 12px;
+    }
+
+    .user-action-menu-wrap { position: relative; display: inline-block; }
+    .dots-action-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: rgba(15, 29, 55, 0.88);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      line-height: 1;
+    }
+    .dots-action-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .dots-action-popover {
+      position: fixed;
+      z-index: 9700;
+      min-width: 175px;
+      padding: 6px;
+      border-radius: 14px;
+      background: rgba(9, 19, 38, 0.99);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dots-action-popover.open { display: flex; }
+    .dots-menu-item {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .dots-menu-item:hover { background: rgba(56, 189, 248, 0.16); color: var(--primary); }
+    .dots-menu-item.danger { color: #fca5a5; }
+    .dots-menu-item.danger:hover { background: rgba(248, 113, 113, 0.18); color: #fecaca; }
+
+    #page-admin,
+    #page-admin main {
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: hidden;
+    }
+    .admin-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .sidebar { padding: 14px; display: flex; flex-direction: column; gap: 8px; max-width: 100%; min-width: 0; }
+    .sidebar .btn { justify-content: flex-start; width: 100%; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .stat-box { padding: 18px; min-width: 0; }
+    .stat-val { font-size: 1.7rem; font-weight: 800; color: var(--primary); margin-top: 6px; }
+
+    .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .color-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .color-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(4, 11, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.82rem;
+      min-width: 0;
+    }
+    .color-chip input[type="color"] { width: 34px; height: 28px; border: none; background: transparent; cursor: pointer; flex-shrink: 0; }
+    .preset-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); text-align: left; }
+    th { color: var(--primary); font-weight: 700; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(125, 211, 252, 0.16);
+      color: var(--primary);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+    }
+    .badge-out { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+
+    .music-wrapper {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      display: none;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+    }
+    .music-wrapper.visible { display: block; }
+    .music-wrapper.keyboard-hidden { display: none !important; }
+
+    .music-drawer {
+      margin: 0 10px 8px;
+      padding: 15px 16px;
+      background: rgba(10, 21, 42, 0.98);
+      border-radius: 20px;
+      max-height: 340px;
+      overflow-y: auto;
+      display: none;
+    }
+    .music-drawer.open { display: block; }
+
+    .music-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .music-tab-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 28, 52, 0.78);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .music-tab-btn.active { background: linear-gradient(135deg, rgba(125, 211, 252, 0.32), rgba(129, 140, 248, 0.32)); border-color: var(--primary); }
+
+    .track-list { max-height: 290px; overflow-y: auto; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .music-drawer .track-list { max-height: 155px; margin-top: 8px; gap: 7px; }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(5, 13, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .track-item:hover, .track-item.playing { background: rgba(56, 189, 248, 0.18); border-color: var(--primary); }
+    .track-info { min-width: 0; flex: 1; }
+    .track-name { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .fav-btn { background: transparent; border: none; color: var(--primary); cursor: pointer; padding: 4px 6px; display: grid; place-items: center; }
+
+    .music-dock {
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--glass-strong);
+      border-radius: 22px 22px 0 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .music-cover {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--glass-border);
+      flex-shrink: 0;
+    }
+    .music-meta { min-width: 140px; max-width: none; flex: 1; }
+    .music-title { font-weight: 800; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-artist { font-size: 0.82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .music-controls .btn-sm { padding: 10px 13px; border-radius: 13px; }
+    .music-sliders {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-basis: 100%;
+      width: 100%;
+      min-width: 0;
+      padding-top: 4px;
+    }
+    input[type="range"] { accent-color: var(--neon); cursor: pointer; }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 9999;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-strong);
+      font-weight: 600;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(-12px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { border-color: var(--success); color: #a7f3d0; }
+    .toast.error { border-color: var(--danger); color: #fecaca; }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.72);
+      z-index: 9990;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader.show { display: flex; }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(125, 211, 252, 0.2);
+      border-top-color: var(--neon);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 820px) {
+      .admin-layout { grid-template-columns: minmax(0, 1fr); }
+      .sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .sidebar .btn { width: 100%; padding: 9px 10px; font-size: 0.8rem; justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      .user-header-bar { padding: 10px 12px; gap: 8px; }
+      .user-avatar-ring { width: 40px; height: 40px; }
+      .user-greeting-name { font-size: 1rem; }
+      .user-header-actions { gap: 6px; }
+      .icon-circle-btn { width: 36px; height: 36px; border-radius: 12px; }
+      .banner-media-frame { height: 155px; }
+      .music-drawer { max-height: 310px; padding: 12px 14px; }
+      .music-drawer .track-list { max-height: 135px; }
+    }
+    @media (max-width: 540px) {
+      .account-action-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div id="loader" class="loader"><div class="spinner"></div></div>
+  <div id="toast" class="toast"></div>
+
+  <div id="user-dots-popover" class="dots-action-popover"></div>
+
+  <div id="side-drawer-backdrop" class="side-drawer-backdrop" onclick="if(event.target===this)closeSideDrawer()">
+    <aside class="side-drawer-panel">
+      <div class="side-drawer-top">
+        <div class="side-drawer-brand">
+          <div class="side-drawer-logo" id="drawer-brand-logo" translate="no">RP</div>
+          <div style="min-width:0;">
+            <div class="brand-text" translate="no" style="font-weight:800;font-size:1rem;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">REYY PRODUK</div>
+            <div style="font-size:0.74rem;color:var(--muted);">Menu Navigasi</div>
+          </div>
+        </div>
+        <button type="button" class="side-drawer-close" aria-label="Tutup Menu" onclick="closeSideDrawer()">✕</button>
+      </div>
+
+      <div class="side-drawer-nav">
+        <button type="button" class="side-nav-btn active" id="snav-beranda" onclick="selectDrawerPage('beranda')">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="side-nav-btn" id="snav-katalog" onclick="selectDrawerPage('katalog')">
+          <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Katalog</span>
+        </button>
+        <button type="button" class="side-nav-btn" id="snav-wishlist" onclick="selectDrawerPage('wishlist')">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Wishlist</span>
+        </button>
+        <button type="button" class="side-nav-btn" id="snav-profil" onclick="selectDrawerPage('profil')">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profil</span>
+        </button>
+
+        <div id="drawer-role-switch-wrap" style="display:none;">
+          <div class="side-drawer-divider"></div>
+          <button type="button" class="side-nav-btn role-switch" id="snav-role-panel" onclick="openPanelFromUserDrawer()">
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span id="snav-role-label">Tampilan Owner</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="checkout-modal" class="modal-backdrop" onclick="if(event.target===this)closeCheckoutModal()">
+    <div class="modal-box">
+      <h2 id="modal-prod-title" style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">Beli Produk</h2>
+      <p style="color:var(--muted);font-size:0.9rem;line-height:1.5;margin-bottom:18px;">
+        Pilih cara menghubungi admin. Pesan otomatis sudah disiapkan.
+      </p>
+      <a id="modal-wa-link" class="btn channel-btn channel-wa" target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a>
+      <a id="modal-tg-link" class="btn channel-btn channel-tg" target="_blank" rel="noopener noreferrer">Beli via Telegram</a>
+      <button type="button" class="btn btn-sm" style="margin-top:4px;" onclick="closeCheckoutModal()">Tutup</button>
+    </div>
+  </div>
+
+  <div id="info-modal" class="modal-backdrop" onclick="if(event.target===this)closeInfoModal()">
+    <div class="modal-box">
+      <div class="info-modal-header">
+        <div class="info-modal-title-wrap">
+          <svg class="svg-icon-fill bell-amber" viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span>Pemberitahuan</span>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeInfoModal()">✕</button>
+      </div>
+
+      <div id="owner-contact-meta" style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(148,163,184,0.16);background:rgba(4,10,22,0.55);"></div>
+
+      <div id="selected-announcement-detail" style="display:none;"></div>
+
+      <div id="owner-broadcast-feed"></div>
+
+      <button type="button" class="btn btn-sm btn-primary" style="margin-top:12px;width:100%;" onclick="closeInfoModal()">Mengerti</button>
+    </div>
+  </div>
+
+  <div id="account-modal" class="modal-backdrop" onclick="if(event.target===this)closeAccountModal()">
+    <div class="modal-box">
+      <h2 id="acc-modal-title" style="font-size:1.25rem;font-weight:800;color:var(--primary);margin-bottom:12px;">Pengaturan Akun</h2>
+      <form id="account-edit-form"></form>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <section id="page-landing" class="page active">
+      <div class="glass glass-blur hero">
+        <div class="brand-badge" id="landing-logo" translate="no">RP</div>
+        <h1 id="landing-title" translate="no" style="font-size:2.1rem;color:var(--primary);letter-spacing:0.5px;">REYY PRODUK</h1>
+        <p style="color:var(--neon);font-weight:600;margin-top:6px;">Selamat Datang di Pusat Produk Digital Terpercaya</p>
+        <p id="landing-desc" style="color:var(--muted);max-width:580px;margin:12px auto 26px;line-height:1.6;">
+          Menyediakan APK Premium, Akun Game, Akun Aplikasi, dan berbagai produk digital berkualitas dengan proses cepat dan aman.
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="goPage('page-login')">LOGIN</button>
+          <button type="button" class="btn" onclick="goPage('page-register')">DAFTAR</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-login" class="page">
+      <div class="glass glass-blur auth-card">
+        <h2 style="color:var(--primary);margin-bottom:6px;">Login Akun</h2>
+        <p style="color:var(--muted);font-size:0.86rem;margin-bottom:18px;">Masuk ke akun User atau Owner/Admin Anda.</p>
+        <form id="login-form">
+          <div class="field">
+            <label>Username</label>
+            <input class="input" type="text" id="login-username" required autocomplete="username" placeholder="Masukkan username" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <div class="password-box">
+              <input class="input" type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan password" />
+              <button type="button" class="eye-btn" aria-label="Toggle Password" onclick="toggleEye('login-password', this)"></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">LOGIN</button>
+        </form>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:0.88rem;">
+          <button type="button" class="btn btn-sm" onclick="goPage('page-landing')">← Kembali</button>
+          <a href="javascript:void(0)" onclick="goPage('page-register')" style="color:var(--primary);text-decoration:none;font-weight:600;">Belum punya akun? Daftar</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-register" class="page">
+      <div class="glass glass-blur auth-card">
+        <h2 style="color:var(--primary);margin-bottom:6px;">Daftar Akun</h2>
+        <p style="color:var(--muted);font-size:0.86rem;margin-bottom:18px;">Buat akun pembeli baru di REYY PRODUK.</p>
+        <form id="register-form">
+          <div class="field">
+            <label>Username</label>
+            <input class="input" type="text" id="reg-username" required placeholder="Minimal 3 karakter (huruf/angka/_)" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <div class="password-box">
+              <input class="input" type="password" id="reg-password" required placeholder="Minimal 6 karakter" />
+              <button type="button" class="eye-btn" aria-label="Toggle Password" onclick="toggleEye('reg-password', this)"></button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Konfirmasi Password</label>
+            <div class="password-box">
+              <input class="input" type="password" id="reg-confirm" required placeholder="Ulangi password" />
+              <button type="button" class="eye-btn" aria-label="Toggle Konfirmasi Password" onclick="toggleEye('reg-confirm', this)"></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">DAFTAR</button>
+        </form>
+        <div style="margin-top:16px;text-align:center;font-size:0.88rem;">
+          <a href="javascript:void(0)" onclick="goPage('page-login')" style="color:var(--primary);text-decoration:none;font-weight:600;">Sudah punya akun? Kembali ke Login</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-user" class="page">
+      <div class="user-header-sticky">
+        <header class="user-header-bar">
+          <div class="user-header-left">
+            <div class="user-avatar-ring">
+              <div class="user-avatar-inner" id="top-user-avatar" translate="no">RP</div>
+              <span class="user-online-dot"></span>
+            </div>
+            <div style="min-width:0;">
+              <div class="user-greeting-sub" id="top-greeting-time">SELAMAT DATANG</div>
+              <div class="user-greeting-name" id="top-user-name" translate="no">User</div>
+            </div>
+          </div>
+
+          <div class="user-header-actions">
+            <button type="button" class="icon-circle-btn" id="hdr-btn-musik" title="Musik" aria-label="Musik" onclick="showUserTab('musik')">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </button>
+
+            <button type="button" class="icon-circle-btn" id="hdr-btn-theme" title="Ganti Tampilan (Darkmode Gelap / Default)" aria-label="Tampilan" onclick="toggleUserThemeMode()">
+              <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+
+            <button type="button" class="icon-circle-btn" id="hdr-btn-info" title="Pemberitahuan" aria-label="Pemberitahuan" onclick="openOwnerInfoModal()">
+              <span class="info-unread-dot" id="info-unread-dot"></span>
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+
+            <button type="button" class="icon-circle-btn" id="hdr-btn-menu" title="Menu Lainnya" aria-label="Menu" onclick="openSideDrawer()">
+              <svg class="svg-icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+          </div>
+        </header>
+      </div>
+
+      <div id="user-tab-beranda">
+        <div class="glass glass-blur banner-media-card">
+          <div class="banner-media-frame" id="home-banner-media">
+            <div class="banner-default-placeholder">
+              <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--neon);">BANNER MEDIA</span>
+              <strong class="brand-text" translate="no" style="font-size:1.25rem;color:var(--text);">REYY PRODUK</strong>
+              <span style="font-size:0.8rem;color:var(--muted);">Foto, GIF, atau Video banner tampil di kotak atas ini.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass glass-blur welcome-card">
+          <h2 id="user-welcome" class="welcome-title">Selamat Datang</h2>
+          <p id="user-store-info" class="welcome-sub">
+            Selamat bergabung di web kami! Temukan berbagai produk digital pilihan mulai dari APK premium, akun game, akun aplikasi, hingga kebutuhan digital lainnya dengan proses cepat, aman, dan terpercaya.
+          </p>
+        </div>
+
+        <div class="dual-feature-row">
+          <div class="glass glass-blur feature-half-box" onclick="scrollToSection('home-latest-section')">
+            <span>produk terbaru</span>
+          </div>
+          <div class="glass glass-blur feature-half-box" onclick="showUserTab('katalog')">
+            <span>semua produk -&gt;</span>
+          </div>
+        </div>
+
+        <div id="home-latest-section" class="section-title">
+          <span>Produk Terbaru</span>
+        </div>
+        <div id="user-latest-grid" class="grid-products"></div>
+
+        <div class="section-title">
+          <span>Produk Populer</span>
+        </div>
+        <div id="user-popular-grid" class="grid-products"></div>
+      </div>
+
+      <div id="user-tab-katalog" style="display:none;">
+        <div class="glass glass-blur catalog-filter-bar">
+          <input id="catalog-search" class="input" style="flex:1;min-width:220px;" placeholder="Cari nama atau deskripsi produk..." oninput="renderUserCatalog()" />
+
+          <div class="glass-dropdown" id="catalog-cat-dropdown">
+            <button type="button" class="glass-dropdown-trigger" onclick="toggleCategoryDropdown(event)">
+              <span id="catalog-cat-label">Semua Kategori</span>
+              <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="glass-dropdown-menu" id="catalog-cat-menu">
+              <button type="button" class="glass-dropdown-option active" data-val="Semua" onclick="chooseCategory('Semua')">
+                <span>Semua Kategori</span><span class="radio-ring"></span>
+              </button>
+              <button type="button" class="glass-dropdown-option" data-val="APK Premium" onclick="chooseCategory('APK Premium')">
+                <span>APK Premium</span><span class="radio-ring"></span>
+              </button>
+              <button type="button" class="glass-dropdown-option" data-val="Akun Game" onclick="chooseCategory('Akun Game')">
+                <span>Akun Game</span><span class="radio-ring"></span>
+              </button>
+              <button type="button" class="glass-dropdown-option" data-val="Akun Premium" onclick="chooseCategory('Akun Premium')">
+                <span>Akun Premium</span><span class="radio-ring"></span>
+              </button>
+              <button type="button" class="glass-dropdown-option" data-val="Produk Digital Lainnya" onclick="chooseCategory('Produk Digital Lainnya')">
+                <span>Produk Digital Lainnya</span><span class="radio-ring"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="user-catalog-grid" class="grid-products"></div>
+      </div>
+
+      <div id="user-tab-musik" style="display:none;">
+        <div class="glass glass-blur" style="padding:18px;">
+          <div style="margin-bottom:12px;">
+            <h2 style="font-size:1.25rem;font-weight:800;color:var(--primary);margin-bottom:4px;">Musik</h2>
+            <p style="color:var(--muted);font-size:0.86rem;">Cari dan putar lagu favorit Anda langsung dari halaman ini.</p>
+          </div>
+          <div class="music-tabs">
+            <button type="button" class="music-tab-btn active" id="mtab-all" onclick="setMusicTab('all')">Semua</button>
+            <button type="button" class="music-tab-btn" id="mtab-search" onclick="setMusicTab('search')">Dicari</button>
+            <button type="button" class="music-tab-btn" id="mtab-fav" onclick="setMusicTab('fav')">Favorit</button>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <input id="music-search-input" class="input" placeholder="Cari lagu atau artis..." oninput="onMusicSearchInput(this.value)" />
+            <span id="music-search-status" style="font-size:0.8rem;color:var(--muted);white-space:nowrap;"></span>
+          </div>
+          <div id="music-track-list" class="track-list" style="max-height:360px;"></div>
+        </div>
+      </div>
+
+      <div id="user-tab-wishlist" style="display:none;">
+        <div class="glass glass-blur welcome-card" style="padding:18px 22px;margin-bottom:18px;">
+          <h2 class="welcome-title" style="font-size:1.3rem;">Wishlist Produk Saya</h2>
+          <p class="welcome-sub">Produk yang Anda simpan untuk dilihat atau dibeli nanti.</p>
+        </div>
+        <div id="user-wishlist-grid" class="grid-products"></div>
+      </div>
+
+      <div id="user-tab-profil" style="display:none;">
+        <div class="profile-wrap">
+          <div class="glass glass-blur profile-hero-card">
+            <div class="profile-identity">
+              <div class="profile-avatar" id="profile-avatar-box" translate="no">RP</div>
+              <div>
+                <div class="user-greeting-sub" id="profile-greeting-time">SELAMAT DATANG</div>
+                <div id="profile-display-name" translate="no" style="font-size:1.25rem;font-weight:800;color:var(--text);">User</div>
+              </div>
+            </div>
+            <span class="badge" id="profile-role-pill" translate="no">USER</span>
+          </div>
+
+          <div class="glass profile-section-card">
+            <div class="profile-section-heading">
+              <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Informasi Akun</span>
+            </div>
+            <div id="user-profile-details"></div>
+          </div>
+
+          <div class="glass profile-section-card">
+            <div class="profile-section-heading">
+              <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Pengaturan Akun</span>
+            </div>
+
+            <div class="account-action-grid">
+              <button type="button" class="account-action-btn" onclick="openAccountModal('avatar')">
+                <span class="action-icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </span>
+                <span>Edit Avatar</span>
+              </button>
+
+              <button type="button" class="account-action-btn" onclick="openAccountModal('nama')">
+                <span class="action-icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <span>Edit Nama</span>
+              </button>
+
+              <button type="button" class="account-action-btn" onclick="openAccountModal('username')">
+                <span class="action-icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                </span>
+                <span>Edit Username</span>
+              </button>
+
+              <button type="button" class="account-action-btn" onclick="openAccountModal('password')">
+                <span class="action-icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <span>Edit Password</span>
+              </button>
+
+              <button type="button" class="account-action-btn" onclick="openAccountModal('pin')">
+                <span class="action-icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <span>Edit PIN</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="profile-logout-wrap">
+            <button type="button" class="btn btn-danger profile-logout-btn" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-detail" class="page">
+      <div class="glass glass-blur topbar">
+        <strong style="color:var(--primary);">Detail Produk</strong>
+        <button type="button" class="btn btn-sm" onclick="backFromDetail()">← Kembali</button>
+      </div>
+      <div id="detail-content" class="glass" style="padding:24px;"></div>
+    </section>
+
+    <section id="page-admin" class="page">
+      <nav class="glass glass-blur topbar">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <span class="badge" id="admin-panel-badge" style="background:rgba(56,189,248,0.25);">OWNER PANEL</span>
+          <strong class="brand-text" translate="no" style="color:var(--primary);font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">REYY PRODUK</strong>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="btn btn-sm" onclick="openUserPreviewFromAdmin()">Beranda</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+        </div>
+      </nav>
+
+      <div class="admin-layout">
+        <aside class="glass sidebar">
+          <button type="button" class="btn btn-primary" id="adm-nav-stats" onclick="showAdminTab('stats')">Statistik</button>
+          <button type="button" class="btn" id="adm-nav-products" onclick="showAdminTab('products')">Manajemen Produk</button>
+          <button type="button" class="btn" id="adm-nav-music" onclick="showAdminTab('music')">Manajemen Musik</button>
+          <button type="button" class="btn" id="adm-nav-users" onclick="showAdminTab('users')">Manajemen Pengguna</button>
+          <button type="button" class="btn" id="adm-nav-settings" onclick="showAdminTab('settings')">Pengaturan & Info</button>
+        </aside>
+
+        <main>
+          <div id="admin-tab-stats">
+            <div class="stats-grid">
+              <div class="glass stat-box"><div style="color:var(--muted);font-size:0.84rem;">Total Pengguna</div><div class="stat-val" id="stat-users" translate="no">0</div></div>
+              <div class="glass stat-box"><div style="color:var(--muted);font-size:0.84rem;">Total Produk</div><div class="stat-val" id="stat-products" translate="no">0</div></div>
+              <div class="glass stat-box"><div style="color:var(--muted);font-size:0.84rem;">Produk Tersedia</div><div class="stat-val" id="stat-available" translate="no">0</div></div>
+              <div class="glass stat-box"><div style="color:var(--muted);font-size:0.84rem;">Total Kategori</div><div class="stat-val" id="stat-categories" translate="no">0</div></div>
+            </div>
+          </div>
+
+          <div id="admin-tab-products" style="display:none;">
+            <div class="glass" style="padding:20px;margin-bottom:18px;">
+              <h3 style="color:var(--primary);margin-bottom:14px;" id="prod-form-title">Tambah Produk Baru</h3>
+              <form id="product-form">
+                <input type="hidden" id="prod-id" />
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+                  <div class="field"><label>Nama Produk</label><input class="input" id="prod-title" required placeholder="Contoh: Alight Motion Pro" /></div>
+                  <div class="field">
+                    <label>Kategori</label>
+                    <select class="select" id="prod-category">
+                      <option value="APK Premium">APK Premium</option>
+                      <option value="Akun Game">Akun Game</option>
+                      <option value="Akun Premium">Akun Premium</option>
+                      <option value="Produk Digital Lainnya">Produk Digital Lainnya</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Harga (IDR)</label><input class="input" type="number" id="prod-price" min="0" required placeholder="15000" /></div>
+                  <div class="field">
+                    <label>Status Ketersediaan</label>
+                    <select class="select" id="prod-status">
+                      <option value="Tersedia">Tersedia</option>
+                      <option value="Habis">Habis</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field"><label>Deskripsi Produk</label><textarea class="textarea" rows="2" id="prod-desc" required placeholder="Detail fitur, masa aktif, garansi..."></textarea></div>
+
+                <div class="file-upload-grid">
+                  <div class="file-box-card">
+                    <span class="file-box-title">Upload Gambar Produk</span>
+                    <input type="file" id="prod-image" accept="image/*" />
+                  </div>
+                </div>
+
+                <label style="font-size:0.88rem;display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:14px;">
+                  <input type="checkbox" id="prod-popular" /> <span>Produk Populer</span>
+                </label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary" id="prod-submit-btn">Simpan Produk</button>
+                  <button type="button" class="btn" onclick="resetProductForm()">Batal / Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="glass" style="padding:20px;">
+              <h3 style="color:var(--primary);">Daftar Produk</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Status</th><th>Aksi</th></tr>
+                  </thead>
+                  <tbody id="admin-products-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-tab-music" style="display:none;">
+            <div class="glass" style="padding:20px;margin-bottom:18px;">
+              <h3 style="color:var(--primary);margin-bottom:14px;">Tambah Lagu ke Playlist</h3>
+              <form id="music-form">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
+                  <div class="field"><label>Judul Lagu</label><input class="input" id="mus-title" required placeholder="Judul lagu" /></div>
+                  <div class="field"><label>Nama Artis</label><input class="input" id="mus-artist" required placeholder="Nama artis" /></div>
+                  <div class="field"><label>Urutan Playlist</label><input class="input" type="number" id="mus-order" value="1" min="0" /></div>
+                </div>
+
+                <div class="file-upload-grid">
+                  <div class="file-box-card">
+                    <span class="file-box-title">File MP3</span>
+                    <input type="file" id="mus-audio" accept="audio/mpeg,audio/mp3" required />
+                  </div>
+                  <div class="file-box-card">
+                    <span class="file-box-title">Cover Lagu</span>
+                    <input type="file" id="mus-cover" accept="image/*" />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Tambah Musik</button>
+              </form>
+            </div>
+
+            <div class="glass" style="padding:20px;">
+              <h3 style="color:var(--primary);">Daftar Musik</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>No</th><th>Cover</th><th>Judul</th><th>Artis</th><th>Aksi</th></tr>
+                  </thead>
+                  <tbody id="admin-music-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-tab-users" style="display:none;">
+            <div class="glass" style="padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <h3 style="color:var(--primary);">Database Pengguna</h3>
+                <input id="user-search" class="input" style="max-width:260px;" placeholder="Cari username..." oninput="renderAdminUsers()" />
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>ID User</th><th>Username</th><th>Role</th><th>Tanggal Bergabung</th><th>Status</th><th>Aksi</th></tr>
+                  </thead>
+                  <tbody id="admin-users-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-tab-settings" style="display:none;">
+            <div class="glass" style="padding:20px;margin-bottom:16px;">
+              <h3 style="color:var(--primary);margin-bottom:6px;">Kirim Pemberitahuan ke Logo Lonceng Semua User</h3>
+              <p style="color:var(--muted);font-size:0.84rem;margin-bottom:14px;">
+                Informasi yang dikirim akan masuk ke menu lonceng pemberitahuan semua pengguna.
+              </p>
+              <form id="broadcast-info-form">
+                <div class="field">
+                  <label>Judul Informasi</label>
+                  <input class="input" id="bcast-title" required placeholder="Contoh: Promo Spesial Akhir Tahun" />
+                </div>
+                <div class="field">
+                  <label>Isi Informasi / Pengumuman</label>
+                  <textarea class="textarea" rows="3" id="bcast-message" required placeholder="Tulis pesan informasi untuk seluruh pengguna..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Kirim ke Lonceng Semua User</button>
+              </form>
+            </div>
+
+            <form id="settings-form">
+              <div class="settings-grid">
+                <div class="glass" style="padding:20px;">
+                  <h3 style="color:var(--primary);margin-bottom:12px;">Identitas, Banner & Kontak</h3>
+                  <div class="field"><label>Nama Website</label><input class="input" id="set-name" required /></div>
+                  <div class="field"><label>Nomor WhatsApp Owner</label><input class="input" id="set-wa" required placeholder="6281234567890" /></div>
+                  <div class="field"><label>Username Telegram Owner</label><input class="input" id="set-tg" required placeholder="reyyproduk" /></div>
+                  <div class="file-box-card" style="margin-bottom:10px;">
+                    <span class="file-box-title">Banner Beranda (Foto / GIF / Video)</span>
+                    <input type="file" id="set-banner-media" accept="image/*,video/mp4,video/webm" />
+                  </div>
+                  <div class="file-box-card">
+                    <span class="file-box-title">Logo Website (Gambar)</span>
+                    <input type="file" id="set-logo" accept="image/*" />
+                  </div>
+                </div>
+
+                <div class="glass" style="padding:20px;">
+                  <h3 style="color:var(--primary);margin-bottom:6px;">Tema Glass & Gradient</h3>
+                  <p style="color:var(--muted);font-size:0.82rem;">Pilih preset instan atau atur warna secara bebas:</p>
+                  <div class="preset-pills">
+                    <button type="button" class="btn btn-sm" onclick="applyPreset('#7dd3fc','#38bdf8','#030712','#0d2342')">Cyber Cyan</button>
+                    <button type="button" class="btn btn-sm" onclick="applyPreset('#93c5fd','#818cf8','#050816','#161b3d')">Aurora Indigo</button>
+                    <button type="button" class="btn btn-sm" onclick="applyPreset('#67e8f9','#22d3ee','#04131a','#092936')">Aqua Neon</button>
+                  </div>
+                  <div class="color-row">
+                    <div class="color-chip"><span>Warna Utama</span><input type="color" id="set-primary" /></div>
+                    <div class="color-chip"><span>Warna Neon</span><input type="color" id="set-neon" /></div>
+                    <div class="color-chip"><span>BG Awal</span><input type="color" id="set-bg1" /></div>
+                    <div class="color-chip"><span>BG Akhir</span><input type="color" id="set-bg2" /></div>
+                  </div>
+                  <div class="field" style="margin-top:12px;">
+                    <label>Teks Sambutan Bergabung ke Web (Permanen - Terkunci)</label>
+                    <textarea class="textarea" rows="3" id="set-info" readonly></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass" style="padding:16px 20px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <span style="color:var(--muted);font-size:0.86rem;">Perubahan langsung diterapkan ke seluruh halaman & tombol beli.</span>
+                <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+              </div>
+            </form>
+          </div>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <div id="music-wrapper" class="music-wrapper">
+    <div id="music-drawer" class="glass music-drawer">
+      <div class="music-tabs">
+        <button type="button" class="music-tab-btn active" id="dtab-all" onclick="setDrawerTab('all')">Semua</button>
+        <button type="button" class="music-tab-btn" id="dtab-search" onclick="setDrawerTab('search')">Dicari</button>
+        <button type="button" class="music-tab-btn" id="dtab-fav" onclick="setDrawerTab('fav')">Favorit</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <input id="drawer-search-input" class="input" placeholder="Cari lagu atau artis..." oninput="onDrawerSearchInput(this.value)" />
+        <span id="drawer-search-status" style="font-size:0.8rem;color:var(--muted);white-space:nowrap;"></span>
+      </div>
+      <div id="drawer-track-list" class="track-list"></div>
+    </div>
+
+    <div id="music-dock" class="glass glass-blur music-dock">
+      <img id="player-cover" class="music-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%230b1d36'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%237dd3fc' font-size='22' font-family='sans-serif'%3ERP%3C/text%3E%3C/svg%3E" alt="Cover" />
+      <div class="music-meta">
+        <div id="player-title" class="music-title">Belum ada lagu</div>
+        <div id="player-artist" class="music-artist">Ketuk garis 3 untuk mencari lagu</div>
+      </div>
+      <div class="music-controls">
+        <button type="button" class="btn btn-sm" onclick="prevTrack()" title="Previous" aria-label="Previous">
+          <svg class="svg-icon-fill" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button type="button" class="btn btn-sm btn-primary" id="play-pause-btn" onclick="togglePlay()" title="Play/Pause" aria-label="Play/Pause"></button>
+        <button type="button" class="btn btn-sm" onclick="nextTrack()" title="Next" aria-label="Next">
+          <svg class="svg-icon-fill" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+      <div class="music-sliders">
+        <input type="range" id="progress-slider" min="0" max="100" value="0" style="flex:1;" title="Progress" />
+        <button type="button" class="btn btn-sm" onclick="toggleMusicDrawer()" title="Daftar Lagu" aria-label="Daftar Lagu" style="padding:7px 10px;">
+          <svg class="svg-icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span style="font-size:0.78rem;color:var(--muted);">Vol</span>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.8" style="width:74px;" title="Volume" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = 'reyy_produk_db_v1';
+    const SESSION_KEY = 'reyy_produk_session_v1';
+    const THEME_PREF_KEY = 'reyy_produk_theme_mode_v1';
+
+    const PERMANENT_WELCOME_TEXT =
+      'Selamat bergabung di web kami! Temukan berbagai produk digital pilihan mulai dari APK premium, akun game, akun aplikasi, hingga kebutuhan digital lainnya dengan proses cepat, aman, dan terpercaya.';
+
+    const OWNER_CONFIG = {
+      username: 'iReyyown',
+      initialPass: 'Reyygntng'
+    };
+
+    const EYE_OPEN_SVG = `<svg class="svg-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const EYE_OFF_SVG = `<svg class="svg-icon" viewBox="0 0 24 24"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.85 21.85 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+    const PLAY_SVG = `<svg class="svg-icon-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+    const PAUSE_SVG = `<svg class="svg-icon-fill" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`;
+    const HEART_EMPTY_SVG = `<svg class="svg-icon" style="width:17px;height:17px;" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+    const HEART_FILLED_SVG = `<svg class="svg-icon-fill" style="width:17px;height:17px;" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+
+    const DEFAULT_COVER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23081a33'/%3E%3Ccircle cx='100' cy='100' r='55' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%237dd3fc' font-size='28' font-family='sans-serif'%3EREYY%3C/text%3E%3C/svg%3E";
+    const DEFAULT_PROD_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1f3a'/%3E%3Cstop offset='100%25' stop-color='%2316325b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='240' fill='url(%23g)'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='%237dd3fc' font-size='25' font-weight='bold' font-family='sans-serif'%3EREYY PRODUK%3C/text%3E%3C/svg%3E";
+
+    function sanitizeMediaUrl(url, fallback = '') {
+      const val = String(url || '').trim();
+      if (!val) return fallback;
+      if (/^(https?:|data:(image|video|audio)\/)/i.test(val)) return val;
+      return fallback;
+    }
+
+    function initEyeButtons() {
+      document.querySelectorAll('.eye-btn').forEach((btn) => {
+        btn.innerHTML = EYE_OPEN_SVG;
+      });
+    }
+
+    function toggleEye(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.innerHTML = isPass ? EYE_OFF_SVG : EYE_OPEN_SVG;
+    }
+
+    async function hashPassword(password, salt = 'reyy_salt_v1') {
+      const enc = new TextEncoder().encode(salt + ':' + password);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function initDatabase() {
+      let db = null;
+      try {
+        db = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
+      } catch (_) {
+        db = null;
+      }
+      const ownerHash = await hashPassword(OWNER_CONFIG.initialPass);
+
+      if (!db || typeof db !== 'object') {
+        const userHash = await hashPassword('user123');
+        db = {
+          users: [
+            { id: 1, username: OWNER_CONFIG.username, displayName: 'iReyy', passwordPlain: OWNER_CONFIG.initialPass, avatar: '', pin: '', themeMode: 'default', passwordHash: ownerHash, role: 'owner', status: 'active', createdAt: new Date().toISOString() },
+            { id: 2, username: 'pembeli_demo', displayName: 'Pembeli Demo', passwordPlain: 'user123', avatar: '', pin: '', themeMode: 'default', passwordHash: userHash, role: 'user', status: 'active', createdAt: new Date().toISOString() }
+          ],
+          products: [
+            {
+              id: 1,
+              title: 'Alight Motion Pro 1 Tahun',
+              category: 'APK Premium',
+              description: 'Akses fitur pro penuh, bebas watermark, ekspor XML & preset tanpa batas.',
+              price: 25000,
+              stockStatus: 'Tersedia',
+              isPopular: true,
+              image: DEFAULT_PROD_IMG,
+              createdAt: Date.now() - 40000
+            },
+            {
+              id: 2,
+              title: 'Akun Game Sultan Rank Tinggi',
+              category: 'Akun Game',
+              description: 'Akun terawat, skin lengkap, login aman, siap pakai setelah transaksi.',
+              price: 150000,
+              stockStatus: 'Tersedia',
+              isPopular: true,
+              image: DEFAULT_PROD_IMG,
+              createdAt: Date.now() - 30000
+            },
+            {
+              id: 3,
+              title: 'Canva Pro Team 1 Bulan',
+              category: 'Akun Premium',
+              description: 'Desain grafis profesional, background remover, dan jutaan elemen premium.',
+              price: 12000,
+              stockStatus: 'Tersedia',
+              isPopular: false,
+              image: DEFAULT_PROD_IMG,
+              createdAt: Date.now() - 20000
+            },
+            {
+              id: 4,
+              title: 'Paket Template & Preset Reels',
+              category: 'Produk Digital Lainnya',
+              description: 'Koleksi template video & transisi modern untuk konten kreator.',
+              price: 35000,
+              stockStatus: 'Habis',
+              isPopular: true,
+              image: DEFAULT_PROD_IMG,
+              createdAt: Date.now() - 10000
+            }
+          ],
+          tracks: [],
+          favorites: [],
+          wishlist: [],
+          announcements: [],
+          settings: {
+            siteName: 'REYY PRODUK',
+            logo: '',
+            bannerUrl: '',
+            bannerType: '',
+            whatsapp: '6281234567890',
+            telegram: 'reyyproduk',
+            primaryColor: '#7dd3fc',
+            neonColor: '#38bdf8',
+            bgStart: '#030712',
+            bgEnd: '#0d2342',
+            storeInfo: PERMANENT_WELCOME_TEXT
+          }
+        };
+        saveDB(db);
+      } else {
+        if (!Array.isArray(db.favorites)) db.favorites = [];
+        if (!Array.isArray(db.wishlist)) db.wishlist = [];
+        if (!Array.isArray(db.announcements)) db.announcements = [];
+        if (!Array.isArray(db.tracks)) db.tracks = [];
+        if (!Array.isArray(db.products)) db.products = [];
+        db.settings = {
+          bannerUrl: '',
+          bannerType: '',
+          ...(db.settings || {}),
+          storeInfo: PERMANENT_WELCOME_TEXT
+        };
+        db.users = (db.users || []).map((u) => {
+          const base = {
+            displayName: u.username,
+            passwordPlain: u.passwordPlain || '',
+            avatar: '',
+            pin: '',
+            themeMode: u.themeMode === 'dark' ? 'dark' : 'default',
+            lastSeenAnnouncementAt: 0,
+            ...u
+          };
+          if (base.role === 'owner' || base.id === 1) {
+            return {
+              ...base,
+              username: OWNER_CONFIG.username,
+              passwordPlain: OWNER_CONFIG.initialPass,
+              passwordHash: ownerHash,
+              status: 'active'
+            };
+          }
+          return base;
+        });
+        saveDB(db);
+      }
+      return db;
+    }
+
+    function getDB() {
+      try {
+        return JSON.parse(localStorage.getItem(DB_KEY) || '{}');
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveDB(db) {
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+        return true;
+      } catch (_) {
+        showToast('Penyimpanan browser penuh. Kurangi ukuran file media.', 'error');
+        return false;
+      }
+    }
+
+    function getSession() {
+      try {
+        return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function setSession(user) { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ userId: user.id, role: user.role })); }
+    function clearSession() { sessionStorage.removeItem(SESSION_KEY); }
+
+    function getActiveAuthenticatedUser() {
+      const sess = getSession();
+      if (!sess) return null;
+      const db = getDB();
+      return (db.users || []).find((u) => u.id === sess.userId && u.status === 'active') || null;
+    }
+
+    function isStaffRole(user) {
+      return !!(user && (user.role === 'owner' || user.role === 'admin'));
+    }
+
+    function isOwnerRole(user) {
+      return !!(user && user.role === 'owner');
+    }
+
+    function showToast(msg, type = 'success') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `toast ${type} show`;
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function setLoading(show) {
+      document.getElementById('loader').classList.toggle('show', !!show);
+    }
+
+    function formatIDR(amount) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(amount) || 0);
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getGreetingByTime() {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(new Date());
+      const h = Number(parts.find((p) => p.type === 'hour')?.value || 0);
+      const m = Number(parts.find((p) => p.type === 'minute')?.value || 0);
+      const mins = h * 60 + m;
+
+      if (mins >= 4 * 60 && mins < 11 * 60) return 'SELAMAT PAGI';
+      if (mins >= 11 * 60 && mins < 15 * 60) return 'SELAMAT SIANG';
+      if (mins >= 15 * 60 && mins < 18 * 60 + 30) return 'SELAMAT SORE';
+      return 'SELAMAT MALAM';
+    }
+
+    function refreshAllGreetings() {
+      const g = getGreetingByTime();
+      const topGreet = document.getElementById('top-greeting-time');
+      if (topGreet) topGreet.textContent = g;
+      const profGreet = document.getElementById('profile-greeting-time');
+      if (profGreet) profGreet.textContent = g;
+    }
+
+    function syncRoleDrawerButton(user) {
+      const wrap = document.getElementById('drawer-role-switch-wrap');
+      const label = document.getElementById('snav-role-label');
+      if (!wrap || !label) return;
+      if (isStaffRole(user)) {
+        wrap.style.display = 'block';
+        label.textContent = user.role === 'owner' ? 'Tampilan Owner' : 'Tampilan Admin';
+      } else {
+        wrap.style.display = 'none';
+      }
+    }
+
+    function openPanelFromUserDrawer() {
+      closeSideDrawer();
+      const user = getActiveAuthenticatedUser();
+      if (isStaffRole(user)) {
+        goPage('page-admin');
+      }
+    }
+
+    function refreshAnnouncementDot(user) {
+      const dot = document.getElementById('info-unread-dot');
+      if (!dot) return;
+      const db = getDB();
+      const latest = (db.announcements || [])[0];
+      const seenAt = user?.lastSeenAnnouncementAt || 0;
+      dot.classList.toggle('show', !!(latest && latest.createdAt > seenAt));
+    }
+
+    function renderHomeBannerMedia(settings) {
+      const frame = document.getElementById('home-banner-media');
+      if (!frame) return;
+      const safeBanner = sanitizeMediaUrl(settings.bannerUrl, '');
+      if (safeBanner && settings.bannerType === 'video') {
+        frame.innerHTML = `<video src="${safeBanner}" autoplay loop muted playsinline></video>`;
+      } else if (safeBanner) {
+        frame.innerHTML = `<img src="${safeBanner}" alt="Banner Media" />`;
+      } else {
+        frame.innerHTML = `
+          <div class="banner-default-placeholder">
+            <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--neon);">BANNER MEDIA (FOTO • GIF • VIDEO)</span>
+            <strong class="brand-text" translate="no" style="font-size:1.25rem;color:var(--text);">${escapeHTML(settings.siteName || 'REYY PRODUK')}</strong>
+            <span style="font-size:0.8rem;color:var(--muted);">Atur media banner di menu Pengaturan &amp; Info.</span>
+          </div>
+        `;
+      }
+    }
+
+    function applySettings() {
+      const db = getDB();
+      const s = db.settings || {};
+      const root = document.documentElement.style;
+      root.setProperty('--primary', s.primaryColor || '#7dd3fc');
+      root.setProperty('--neon', s.neonColor || '#38bdf8');
+      root.setProperty('--bg-start', s.bgStart || '#030712');
+      root.setProperty('--bg-end', s.bgEnd || '#0d2342');
+      document.title = `${s.siteName || 'REYY PRODUK'} — Digital Store`;
+
+      document.querySelectorAll('.brand-text').forEach((el) => (el.textContent = s.siteName || 'REYY PRODUK'));
+      document.getElementById('landing-title').textContent = s.siteName || 'REYY PRODUK';
+      document.getElementById('landing-desc').textContent =
+        'Menyediakan APK Premium, Akun Game, Akun Aplikasi, dan berbagai produk digital berkualitas dengan proses cepat dan aman.';
+
+      document.getElementById('user-store-info').textContent = PERMANENT_WELCOME_TEXT;
+
+      renderHomeBannerMedia(s);
+
+      const safeLogo = sanitizeMediaUrl(s.logo, '');
+      const logoBox = document.getElementById('landing-logo');
+      const drawerLogo = document.getElementById('drawer-brand-logo');
+      if (safeLogo) {
+        logoBox.innerHTML = `<img src="${safeLogo}" alt="Logo" />`;
+        if (drawerLogo) drawerLogo.innerHTML = `<img src="${safeLogo}" alt="Logo" />`;
+      } else {
+        const initials = (s.siteName || 'RP').slice(0, 2).toUpperCase();
+        logoBox.textContent = initials;
+        if (drawerLogo) drawerLogo.textContent = initials;
+      }
+    }
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+
+    let previousPage = 'page-user';
+    let isKeyboardOpen = false;
+    let keyboardSyncRaf = null;
+
+    function isTextInputElement(el) {
+      if (!el || !el.tagName) return false;
+      if (el.tagName === 'TEXTAREA') return true;
+      if (el.tagName === 'INPUT') {
+        const nonText = ['button', 'submit', 'reset', 'checkbox', 'radio', 'file', 'color', 'range', 'hidden'];
+        return !nonText.includes((el.type || 'text').toLowerCase());
+      }
+      return false;
+    }
+
+    function syncMusicBarToViewport() {
+      const wrap = document.getElementById('music-wrapper');
+      if (!wrap) return;
+      wrap.classList.toggle('keyboard-hidden', isKeyboardOpen);
+      if (!wrap.classList.contains('visible') || isKeyboardOpen) return;
+      wrap.style.top = 'auto';
+      wrap.style.bottom = '0';
+    }
+
+    function scheduleKeyboardStateCheck() {
+      if (keyboardSyncRaf) cancelAnimationFrame(keyboardSyncRaf);
+      keyboardSyncRaf = requestAnimationFrame(() => {
+        const vv = window.visualViewport;
+        const viewportShrink = vv ? (window.innerHeight - vv.height > 130) : false;
+        const inputFocused = isTextInputElement(document.activeElement);
+        isKeyboardOpen = inputFocused || viewportShrink;
+        syncMusicBarToViewport();
+      });
+    }
+
+    function updateMusicBarVisibility(pageId) {
+      const wrap = document.getElementById('music-wrapper');
+      const allowedPages = ['page-user', 'page-detail', 'page-admin'];
+      const shouldShow = allowedPages.includes(pageId) && !!getActiveAuthenticatedUser();
+      wrap.classList.toggle('visible', shouldShow);
+      syncMusicBarToViewport();
+    }
+
+    function goPage(pageId) {
+      closeUserDotsPopover();
+      const currentUser = getActiveAuthenticatedUser();
+
+      if (pageId === 'page-admin') {
+        if (!isStaffRole(currentUser)) {
+          showToast('Akses ditolak! Halaman khusus Owner/Admin.', 'error');
+          goPage(currentUser ? 'page-user' : 'page-login');
+          return;
+        }
+        const badge = document.getElementById('admin-panel-badge');
+        if (badge) badge.textContent = currentUser.role === 'owner' ? 'OWNER PANEL' : 'ADMIN PANEL';
+        refreshAdminAll();
+      }
+
+      if ((pageId === 'page-user' || pageId === 'page-detail') && !currentUser) {
+        showToast('Silakan login terlebih dahulu.', 'error');
+        pageId = 'page-login';
+      }
+
+      applySavedThemeMode(false);
+
+      if (pageId === 'page-user' && currentUser) {
+        syncTopUserHeader(currentUser);
+        syncRoleDrawerButton(currentUser);
+        refreshAnnouncementDot(currentUser);
+      }
+
+      const activeNow = document.querySelector('.page.active');
+      if (activeNow && activeNow.id !== pageId && pageId !== 'page-detail') {
+        previousPage = activeNow.id;
+      }
+
+      document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      updateMusicBarVisibility(pageId);
+      window.scrollTo(0, 0);
+    }
+
+    function backFromDetail() { goPage(previousPage || 'page-user'); }
+
+    let selectedCatalogCategory = 'Semua';
+
+    function toggleCategoryDropdown(ev) {
+      ev.stopPropagation();
+      document.getElementById('catalog-cat-dropdown').classList.toggle('open');
+    }
+
+    function chooseCategory(val) {
+      selectedCatalogCategory = val;
+      document.getElementById('catalog-cat-label').textContent = val === 'Semua' ? 'Semua Kategori' : val;
+      document.querySelectorAll('#catalog-cat-menu .glass-dropdown-option').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.val === val);
+      });
+      document.getElementById('catalog-cat-dropdown').classList.remove('open');
+      renderUserCatalog();
+    }
+
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('catalog-cat-dropdown');
+      if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+
+      const pop = document.getElementById('user-dots-popover');
+      if (pop && pop.classList.contains('open') && !pop.contains(e.target) && !e.target.closest('.dots-action-btn')) {
+        closeUserDotsPopover();
+      }
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setLoading(true);
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const db = getDB();
+      const hash = await hashPassword(password);
+      const user = (db.users || []).find((u) => u.username.toLowerCase() === username.toLowerCase());
+      setLoading(false);
+
+      if (!user || user.passwordHash !== hash) {
+        showToast('Username atau password salah!', 'error');
+        return;
+      }
+      if (user.status !== 'active') {
+        showToast('Akun Anda sedang dinonaktifkan oleh Admin.', 'error');
+        return;
+      }
+
+      if (!user.passwordPlain) {
+        user.passwordPlain = password;
+        saveDB(db);
+      }
+
+      setSession(user);
+      applySavedThemeMode(false);
+      showToast(`Login berhasil! Selamat datang, ${user.username}.`, 'success');
+      showUserTab('beranda');
+      goPage('page-user');
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+
+      if (!/^[a-zA-Z0-9_.-]{3,25}$/.test(username)) {
+        showToast('Username 3-25 karakter (huruf, angka, _, ., -).', 'error');
+        return;
+      }
+      if (password.length < 6) {
+        showToast('Password minimal 6 karakter.', 'error');
+        return;
+      }
+      if (password !== confirm) {
+        showToast('Password dan konfirmasi password tidak sama!', 'error');
+        return;
+      }
+
+      const db = getDB();
+      if ((db.users || []).some((u) => u.username.toLowerCase() === username.toLowerCase())) {
+        showToast('Username sudah digunakan pengguna lain!', 'error');
+        return;
+      }
+
+      setLoading(true);
+      const passwordHash = await hashPassword(password);
+      const nextId = (db.users || []).reduce((max, u) => Math.max(max, u.id), 0) + 1;
+      const savedTheme = localStorage.getItem(THEME_PREF_KEY) === 'dark' ? 'dark' : 'default';
+      db.users.push({
+        id: nextId,
+        username,
+        displayName: username,
+        passwordPlain: password,
+        avatar: '',
+        pin: '',
+        themeMode: savedTheme,
+        passwordHash,
+        role: 'user',
+        status: 'active',
+        lastSeenAnnouncementAt: Date.now(),
+        createdAt: new Date().toISOString()
+      });
+      saveDB(db);
+      setLoading(false);
+
+      e.target.reset();
+      showToast('Pendaftaran berhasil! Silakan login.', 'success');
+      goPage('page-login');
+    });
+
+    function logout() {
+      clearSession();
+      audioEl.pause();
+      updatePlayBtn();
+      document.getElementById('music-drawer').classList.remove('open');
+      closeSideDrawer();
+      closeUserDotsPopover();
+      applySavedThemeMode(false);
+      isKeyboardOpen = false;
+      updateMusicBarVisibility('page-landing');
+      showToast('Anda telah logout.', 'success');
+      goPage('page-landing');
+    }
+
+    let isDeepDarkMode = false;
+    let selectedAnnouncementId = null;
+
+    function getSavedThemePreference() {
+      const user = getActiveAuthenticatedUser();
+      if (user && (user.themeMode === 'dark' || user.themeMode === 'default')) {
+        return user.themeMode === 'dark';
+      }
+      return localStorage.getItem(THEME_PREF_KEY) === 'dark';
+    }
+
+    function saveThemePreference(isDark) {
+      const modeVal = isDark ? 'dark' : 'default';
+      try {
+        localStorage.setItem(THEME_PREF_KEY, modeVal);
+      } catch (_) {}
+      const sess = getSession();
+      if (sess) {
+        const db = getDB();
+        const idx = (db.users || []).findIndex((u) => u.id === sess.userId);
+        if (idx >= 0) {
+          db.users[idx].themeMode = modeVal;
+          saveDB(db);
+        }
+      }
+    }
+
+    function applySavedThemeMode(showNotify = false) {
+      isDeepDarkMode = getSavedThemePreference();
+      document.body.classList.toggle('darkmode-deep', isDeepDarkMode);
+      const btn = document.getElementById('hdr-btn-theme');
+      if (btn) btn.classList.toggle('active', isDeepDarkMode);
+      if (showNotify) {
+        showToast(
+          isDeepDarkMode ? 'Mode darkmode disimpan & aktif.' : 'Mode default disimpan & aktif.',
+          'success'
+        );
+      }
+    }
+
+    function toggleUserThemeMode() {
+      isDeepDarkMode = !isDeepDarkMode;
+      saveThemePreference(isDeepDarkMode);
+      applySavedThemeMode(true);
+    }
+
+    function renderAnnouncementModalContent() {
+      const db = getDB();
+      const s = db.settings || {};
+      const feed = db.announcements || [];
+      const currentUser = getActiveAuthenticatedUser();
+      const canDelete = isStaffRole(currentUser);
+
+      const wa = s.whatsapp || '6281234567890';
+      const tg = (s.telegram || 'reyyproduk').replace(/^@/, '');
+      document.getElementById('owner-contact-meta').innerHTML =
+        `<div><b>Toko:</b> <span translate="no">${escapeHTML(s.siteName || 'REYY PRODUK')}</span></div>
+         <div><b>WhatsApp:</b> <span translate="no">${escapeHTML(wa)}</span> • <b>Telegram:</b> <span translate="no">@${escapeHTML(tg)}</span></div>`;
+
+      const backdrop = document.getElementById('info-modal');
+      const detailBox = document.getElementById('selected-announcement-detail');
+      const feedBox = document.getElementById('owner-broadcast-feed');
+
+      const chosen = selectedAnnouncementId
+        ? feed.find((item) => String(item.id) === String(selectedAnnouncementId))
+        : null;
+
+      if (chosen) {
+        backdrop.classList.add('blurred-bg');
+        detailBox.style.display = 'block';
+        detailBox.innerHTML = `
+          <div class="broadcast-detail-card">
+            <div style="font-size:1.05rem;font-weight:800;color:var(--primary);margin-bottom:6px;">${escapeHTML(chosen.title)}</div>
+            <p style="font-size:0.9rem;color:var(--text);line-height:1.6;white-space:pre-line;margin-bottom:10px;">${escapeHTML(chosen.message)}</p>
+            <div style="font-size:0.75rem;color:var(--neon);margin-bottom:10px;">
+              <span translate="no">${escapeHTML(chosen.senderRole || 'owner')}</span> • <span translate="no">${new Date(chosen.createdAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" onclick="clearSelectedAnnouncement()">← Kembali ke Daftar</button>
+              ${canDelete ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteAnnouncement('${escapeHTML(String(chosen.id))}')">Hapus Info</button>` : ''}
+            </div>
+          </div>
+        `;
+      } else {
+        backdrop.classList.remove('blurred-bg');
+        detailBox.style.display = 'none';
+        detailBox.innerHTML = '';
+      }
+
+      if (feed.length) {
+        feedBox.innerHTML = `
+          <div style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-bottom:8px;">
+            <span>Daftar Informasi</span> (<span translate="no">${feed.length}</span>)
+          </div>
+          <div class="broadcast-box-frame">
+            ${feed.map((item) => `
+              <div class="broadcast-item" onclick="selectAnnouncementDetail('${escapeHTML(String(item.id))}')">
+                <div class="broadcast-item-top">
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:0.9rem;font-weight:700;color:var(--text);">${escapeHTML(item.title)}</div>
+                    <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHTML(item.message)}</div>
+                    <div style="font-size:0.7rem;color:var(--neon);margin-top:5px;">
+                      <span translate="no">${escapeHTML(item.senderRole || 'owner')}</span> • <span translate="no">${new Date(item.createdAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</span>
+                    </div>
+                  </div>
+                  ${canDelete ? `<button type="button" class="btn btn-sm btn-danger" style="padding:5px 9px;font-size:0.74rem;flex-shrink:0;" onclick="event.stopPropagation();deleteAnnouncement('${escapeHTML(String(item.id))}')">Hapus</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        feedBox.innerHTML = `
+          <div class="broadcast-box-frame">
+            <div style="padding:14px;text-align:center;color:var(--muted);font-size:0.84rem;">Belum ada pemberitahuan terbaru.</div>
+          </div>
+        `;
+      }
+    }
+
+    function openOwnerInfoModal() {
+      selectedAnnouncementId = null;
+      const db = getDB();
+      const sess = getSession();
+      if (sess) {
+        const uIdx = (db.users || []).findIndex((u) => u.id === sess.userId);
+        if (uIdx >= 0) {
+          db.users[uIdx].lastSeenAnnouncementAt = Date.now();
+          saveDB(db);
+          refreshAnnouncementDot(db.users[uIdx]);
+        }
+      }
+      renderAnnouncementModalContent();
+      document.getElementById('info-modal').classList.add('show');
+    }
+
+    function selectAnnouncementDetail(id) {
+      selectedAnnouncementId = id;
+      renderAnnouncementModalContent();
+    }
+
+    function clearSelectedAnnouncement() {
+      selectedAnnouncementId = null;
+      renderAnnouncementModalContent();
+    }
+
+    function deleteAnnouncement(id) {
+      const actor = getActiveAuthenticatedUser();
+      if (!isStaffRole(actor)) {
+        showToast('Hanya Owner atau Admin yang boleh menghapus informasi!', 'error');
+        return;
+      }
+      const db = getDB();
+      db.announcements = (db.announcements || []).filter((item) => String(item.id) !== String(id));
+      if (String(selectedAnnouncementId) === String(id)) {
+        selectedAnnouncementId = null;
+      }
+      saveDB(db);
+      applySettings();
+      renderUserHomeAndCatalog();
+      renderAnnouncementModalContent();
+      showToast('Informasi berhasil dihapus.', 'success');
+    }
+
+    function closeInfoModal() {
+      selectedAnnouncementId = null;
+      const modal = document.getElementById('info-modal');
+      modal.classList.remove('show');
+      modal.classList.remove('blurred-bg');
+    }
+
+    function openSideDrawer() {
+      const user = getActiveAuthenticatedUser();
+      syncRoleDrawerButton(user);
+      document.getElementById('side-drawer-backdrop').classList.add('open');
+    }
+
+    function closeSideDrawer() {
+      document.getElementById('side-drawer-backdrop').classList.remove('open');
+    }
+
+    function selectDrawerPage(tab) {
+      closeSideDrawer();
+      showUserTab(tab);
+    }
+
+    let showPasswordInProfile = false;
+    let showPinInProfile = false;
+
+    function syncTopUserHeader(user) {
+      if (!user) return;
+      const shownName = user.displayName || user.username;
+      refreshAllGreetings();
+      document.getElementById('top-user-name').textContent = shownName;
+      document.getElementById('user-welcome').textContent = `Selamat Datang, ${shownName}`;
+
+      const safeAvatar = sanitizeMediaUrl(user.avatar, '');
+      const topAvatar = document.getElementById('top-user-avatar');
+      if (safeAvatar) {
+        topAvatar.innerHTML = `<img src="${safeAvatar}" alt="Avatar" />`;
+      } else {
+        topAvatar.textContent = shownName.slice(0, 2).toUpperCase();
+      }
+      refreshAnnouncementDot(user);
+    }
+
+    function renderUserProfile() {
+      const user = getActiveAuthenticatedUser();
+      if (!user) return;
+
+      syncTopUserHeader(user);
+      const shownName = user.displayName || user.username;
+      document.getElementById('profile-display-name').textContent = shownName;
+      document.getElementById('profile-role-pill').textContent = (user.role || 'user').toUpperCase();
+
+      const safeAvatar = sanitizeMediaUrl(user.avatar, '');
+      const avatarBox = document.getElementById('profile-avatar-box');
+      if (safeAvatar) {
+        avatarBox.innerHTML = `<img src="${safeAvatar}" alt="Avatar" />`;
+      } else {
+        avatarBox.textContent = shownName.slice(0, 2).toUpperCase();
+      }
+
+      const actualPass = user.passwordPlain || '';
+      const passText = showPasswordInProfile
+        ? (actualPass || 'Belum tersimpan')
+        : '********';
+      const pinText = user.pin
+        ? (showPinInProfile ? user.pin : '••••••')
+        : 'Belum diatur';
+
+      document.getElementById('user-profile-details').innerHTML = `
+        <div class="info-row-item">
+          <div class="info-row-left"><span>Nama</span></div>
+          <div class="info-row-val" translate="no">${escapeHTML(shownName)}</div>
+        </div>
+        <div class="info-row-item">
+          <div class="info-row-left"><span>Username</span></div>
+          <div class="info-row-val" translate="no">${escapeHTML(user.username)}</div>
+        </div>
+        <div class="info-row-item">
+          <div class="info-row-left"><span>Password</span></div>
+          <div class="info-row-val" style="display:flex;align-items:center;gap:8px;">
+            <span style="${showPasswordInProfile && !actualPass ? 'color:var(--muted);font-style:italic;font-weight:500;' : ''}">${escapeHTML(passText)}</span>
+            <button type="button" class="fav-btn" title="Lihat Password" onclick="showPasswordInProfile=!showPasswordInProfile;renderUserProfile();">${showPasswordInProfile ? EYE_OFF_SVG : EYE_OPEN_SVG}</button>
+          </div>
+        </div>
+        <div class="info-row-item">
+          <div class="info-row-left"><span>PIN</span></div>
+          <div class="info-row-val" style="display:flex;align-items:center;gap:8px;">
+            <span style="${user.pin ? '' : 'color:var(--muted);font-style:italic;font-weight:500;'}">${escapeHTML(pinText)}</span>
+            <button type="button" class="fav-btn" title="Lihat PIN" onclick="showPinInProfile=!showPinInProfile;renderUserProfile();">${showPinInProfile ? EYE_OFF_SVG : EYE_OPEN_SVG}</button>
+          </div>
+        </div>
+        <div class="info-row-item">
+          <div class="info-row-left"><span>Role</span></div>
+          <div class="info-row-val" translate="no">${escapeHTML(user.role)}</div>
+        </div>
+        <div class="info-row-item">
+          <div class="info-row-left"><span>Status Akun</span></div>
+          <div class="info-row-val" style="color:var(--success);">${user.status === 'active' ? 'Aktif' : escapeHTML(user.status)}</div>
+        </div>
+        <div class="info-row-item">
+          <div class="info-row-left"><span>Tanggal Daftar</span></div>
+          <div class="info-row-val" translate="no">${new Date(user.createdAt).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' })}</div>
+        </div>
+      `;
+    }
+
+    let activeAccountMode = null;
+
+    function openAccountModal(mode) {
+      const user = getActiveAuthenticatedUser();
+      if (!user) return;
+      activeAccountMode = mode;
+
+      const form = document.getElementById('account-edit-form');
+      const titleEl = document.getElementById('acc-modal-title');
+
+      if (mode === 'avatar') {
+        titleEl.textContent = 'Edit Avatar';
+        form.innerHTML = `
+          <div class="field">
+            <label>Pilih Foto Avatar</label>
+            <input type="file" id="acc-avatar-file" accept="image/*" class="input" required />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn btn-sm" onclick="closeAccountModal()">Batal</button>
+            <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
+          </div>
+        `;
+      } else if (mode === 'nama') {
+        titleEl.textContent = 'Edit Nama';
+        form.innerHTML = `
+          <div class="field">
+            <label>Nama Tampilan</label>
+            <input type="text" id="acc-nama-input" class="input" value="${escapeHTML(user.displayName || user.username)}" required />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn btn-sm" onclick="closeAccountModal()">Batal</button>
+            <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
+          </div>
+        `;
+      } else if (mode === 'username') {
+        titleEl.textContent = 'Edit Username';
+        form.innerHTML = `
+          <div class="field">
+            <label>Username Baru</label>
+            <input type="text" id="acc-username-input" class="input" value="${escapeHTML(user.username)}" required />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn btn-sm" onclick="closeAccountModal()">Batal</button>
+            <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
+          </div>
+        `;
+      } else if (mode === 'password') {
+        titleEl.textContent = 'Edit Password';
+        form.innerHTML = `
+          <div class="field">
+            <label>Password Baru (min. 6 karakter)</label>
+            <input type="text" id="acc-pass-input" class="input" minlength="6" value="${escapeHTML(user.passwordPlain || '')}" placeholder="Masukkan password baru" required />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn btn-sm" onclick="closeAccountModal()">Batal</button>
+            <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
+          </div>
+        `;
+      } else if (mode === 'pin') {
+        titleEl.textContent = 'Edit PIN';
+        form.innerHTML = `
+          <div class="field">
+            <label>PIN (4-6 digit angka)</label>
+            <input type="text" id="acc-pin-input" class="input" inputmode="numeric" pattern="[0-9]{4,6}" value="${escapeHTML(user.pin || '')}" placeholder="Contoh: 123456" required />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn btn-sm" onclick="closeAccountModal()">Batal</button>
+            <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
+          </div>
+        `;
+      }
+
+      document.getElementById('account-modal').classList.add('show');
+    }
+
+    function closeAccountModal() {
+      const modal = document.getElementById('account-modal');
+      modal.classList.remove('show');
+      document.getElementById('account-edit-form').innerHTML = '';
+      activeAccountMode = null;
+    }
+
+    document.getElementById('account-edit-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (activeAccountMode === 'role') return;
+      const activeUser = getActiveAuthenticatedUser();
+      if (!activeUser) return;
+      const db = getDB();
+      const idx = (db.users || []).findIndex((u) => u.id === activeUser.id);
+      if (idx < 0) return;
+
+      let toastMsg = '';
+      if (activeAccountMode === 'avatar') {
+        const file = document.getElementById('acc-avatar-file').files[0];
+        if (!file) return;
+        db.users[idx].avatar = await readMediaFileSmart(file);
+        toastMsg = 'Avatar berhasil diperbarui!';
+      } else if (activeAccountMode === 'nama') {
+        const val = document.getElementById('acc-nama-input').value.trim();
+        if (!val) return;
+        db.users[idx].displayName = val;
+        toastMsg = 'Nama berhasil diperbarui!';
+      } else if (activeAccountMode === 'username') {
+        const val = document.getElementById('acc-username-input').value.trim();
+        if (!/^[a-zA-Z0-9_.-]{3,25}$/.test(val)) {
+          showToast('Username 3-25 karakter (huruf, angka, _, ., -).', 'error');
+          return;
+        }
+        if (db.users.some((u, i) => i !== idx && u.username.toLowerCase() === val.toLowerCase())) {
+          showToast('Username sudah dipakai!', 'error');
+          return;
+        }
+        db.users[idx].username = val;
+        toastMsg = 'Username berhasil diperbarui!';
+      } else if (activeAccountMode === 'password') {
+        const val = document.getElementById('acc-pass-input').value;
+        if (val.length < 6) {
+          showToast('Password minimal 6 karakter.', 'error');
+          return;
+        }
+        db.users[idx].passwordPlain = val;
+        db.users[idx].passwordHash = await hashPassword(val);
+        toastMsg = 'Password berhasil diperbarui!';
+      } else if (activeAccountMode === 'pin') {
+        const val = document.getElementById('acc-pin-input').value.trim();
+        if (!/^[0-9]{4,6}$/.test(val)) {
+          showToast('PIN harus 4-6 digit angka.', 'error');
+          return;
+        }
+        db.users[idx].pin = val;
+        toastMsg = 'PIN berhasil diperbarui!';
+      }
+
+      if (!saveDB(db)) return;
+      closeAccountModal();
+      renderUserProfile();
+      if (toastMsg) showToast(toastMsg, 'success');
+    });
+
+    function showUserTab(tab) {
+      renderUserProfile();
+      ['beranda', 'katalog', 'musik', 'wishlist', 'profil'].forEach((t) => {
+        document.getElementById(`user-tab-${t}`).style.display = t === tab ? 'block' : 'none';
+        const sBtn = document.getElementById(`snav-${t}`);
+        if (sBtn) sBtn.classList.toggle('active', t === tab);
+      });
+      const musikIconBtn = document.getElementById('hdr-btn-musik');
+      if (musikIconBtn) musikIconBtn.classList.toggle('active', tab === 'musik');
+
+      if (tab === 'musik') {
+        renderMusicPageList();
+      }
+      renderUserHomeAndCatalog();
+      syncMusicBarToViewport();
+    }
+
+    function getBuyLinks(product) {
+      const s = getDB().settings || {};
+      const text = `Halo Admin ${s.siteName || 'REYY PRODUK'}, saya ingin membeli produk:\n• Produk: ${product.title}\n• Kategori: ${product.category}\n• Harga: ${formatIDR(product.price)}`;
+      const encoded = encodeURIComponent(text);
+      const waNum = (s.whatsapp || '6281234567890').replace(/\D/g, '');
+      const tgUser = (s.telegram || 'reyyproduk').replace(/^@/, '');
+      return {
+        wa: `https://wa.me/${waNum}?text=${encoded}`,
+        tg: `https://t.me/${tgUser}?text=${encoded}`
+      };
+    }
+
+    function openCheckoutModal(productId) {
+      const p = (getDB().products || []).find((x) => x.id === productId);
+      if (!p || p.stockStatus !== 'Tersedia') {
+        showToast('Maaf, stok produk sedang habis.', 'error');
+        return;
+      }
+      const links = getBuyLinks(p);
+      document.getElementById('modal-prod-title').textContent = `Beli ${p.title}`;
+      document.getElementById('modal-wa-link').href = links.wa;
+      document.getElementById('modal-tg-link').href = links.tg;
+      document.getElementById('checkout-modal').classList.add('show');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.remove('show');
+    }
+
+    function isWishlisted(productId) {
+      return (getDB().wishlist || []).includes(Number(productId));
+    }
+
+    function toggleWishlist(ev, productId) {
+      ev.stopPropagation();
+      const db = getDB();
+      const id = Number(productId);
+      const idx = db.wishlist.indexOf(id);
+      if (idx >= 0) {
+        db.wishlist.splice(idx, 1);
+        showToast('Dihapus dari wishlist.', 'success');
+      } else {
+        db.wishlist.push(id);
+        showToast('Ditambahkan ke wishlist.', 'success');
+      }
+      saveDB(db);
+      renderUserHomeAndCatalog();
+    }
+
+    function productCardHTML(p, isLatest = false) {
+      const isAvail = p.stockStatus === 'Tersedia';
+      const wished = isWishlisted(p.id);
+      const pillText = isLatest ? 'Baru' : (p.isPopular ? 'Populer' : 'Baru');
+      const safeImg = sanitizeMediaUrl(p.image, DEFAULT_PROD_IMG);
+      return `
+        <div class="glass glass-hover product-card">
+          <div>
+            <div class="product-thumb-wrap">
+              <img class="product-thumb" src="${safeImg}" alt="${escapeHTML(p.title)}" />
+              <span class="thumb-pill">${pillText}</span>
+            </div>
+            <div class="card-meta-top">
+              <span class="cat-label">${escapeHTML(p.category)}</span>
+              <button type="button" class="wish-btn ${wished ? 'active' : ''}" title="Wishlist" onclick="toggleWishlist(event, ${p.id})">
+                ${wished ? HEART_FILLED_SVG : HEART_EMPTY_SVG}
+              </button>
+            </div>
+            <h4 class="prod-name" translate="no">${escapeHTML(p.title)}</h4>
+            <p class="prod-desc">${escapeHTML(p.description)}</p>
+          </div>
+          <div>
+            <div class="price-stock-row">
+              <span class="price" translate="no">${formatIDR(p.price)}</span>
+              <span class="stock-tag ${isAvail ? '' : 'out'}">${escapeHTML(p.stockStatus)}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-detail" onclick="openProductDetail(${p.id})">Detail</button>
+              <button
+                type="button"
+                class="btn btn-buy-modern ${isAvail ? '' : 'is-disabled'}"
+                ${isAvail ? `onclick="openCheckoutModal(${p.id})"` : 'disabled aria-disabled="true"'}
+              >Beli</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderUserHomeAndCatalog() {
+      const db = getDB();
+      const products = db.products || [];
+      const popular = products.filter((p) => p.isPopular);
+      const latest = [...products].sort((a, b) => b.createdAt - a.createdAt);
+
+      document.getElementById('user-latest-grid').innerHTML =
+        latest.map((p) => productCardHTML(p, true)).join('') || '<p style="color:var(--muted);">Belum ada produk.</p>';
+
+      document.getElementById('user-popular-grid').innerHTML =
+        (popular.length ? popular : latest).map((p) => productCardHTML(p, false)).join('') || '<p style="color:var(--muted);">Belum ada produk.</p>';
+
+      const wishIds = db.wishlist || [];
+      const wishProducts = products.filter((p) => wishIds.includes(Number(p.id)));
+      document.getElementById('user-wishlist-grid').innerHTML =
+        wishProducts.map((p) => productCardHTML(p, false)).join('') || '<p style="color:var(--muted);">Belum ada produk di wishlist Anda.</p>';
+
+      renderUserCatalog();
+    }
+
+    function renderUserCatalog() {
+      const q = (document.getElementById('catalog-search').value || '').toLowerCase().trim();
+      const cat = selectedCatalogCategory;
+      const filtered = (getDB().products || []).filter((p) => {
+        const matchCat = cat === 'Semua' || p.category === cat;
+        const matchText = !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      document.getElementById('user-catalog-grid').innerHTML =
+        filtered.map((p) => productCardHTML(p, false)).join('') || '<p style="color:var(--muted);">Produk tidak ditemukan.</p>';
+    }
+
+    function openProductDetail(id) {
+      const p = (getDB().products || []).find((item) => item.id === id);
+      if (!p) return;
+      const isAvail = p.stockStatus === 'Tersedia';
+      const safeImg = sanitizeMediaUrl(p.image, DEFAULT_PROD_IMG);
+      document.getElementById('detail-content').innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center;">
+          <img src="${safeImg}" alt="${escapeHTML(p.title)}" style="width:100%;max-height:300px;object-fit:cover;border-radius:16px;" />
+          <div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <span class="badge">${escapeHTML(p.category)}</span>
+              <span class="stock-tag ${isAvail ? '' : 'out'}">${escapeHTML(p.stockStatus)}</span>
+            </div>
+            <h2 style="font-size:1.6rem;margin-bottom:8px;" translate="no">${escapeHTML(p.title)}</h2>
+            <div class="price" style="font-size:1.35rem;margin-bottom:14px;" translate="no">${formatIDR(p.price)}</div>
+            <p style="color:var(--muted);line-height:1.65;margin-bottom:20px;">${escapeHTML(p.description)}</p>
+            <button
+              type="button"
+              class="btn btn-buy-modern ${isAvail ? '' : 'is-disabled'}"
+              ${isAvail ? `onclick="openCheckoutModal(${p.id})"` : 'disabled aria-disabled="true"'}
+            >Beli sekarang</button>
+          </div>
+        </div>
+      `;
+      goPage('page-detail');
+    }
+
+    function showAdminTab(tab) {
+      closeUserDotsPopover();
+      if (!isStaffRole(getActiveAuthenticatedUser())) {
+        showToast('Akses ditolak!', 'error');
+        return;
+      }
+      ['stats', 'products', 'music', 'users', 'settings'].forEach((t) => {
+        document.getElementById(`admin-tab-${t}`).style.display = t === tab ? 'block' : 'none';
+        const navBtn = document.getElementById(`adm-nav-${t}`);
+        if (navBtn) navBtn.className = t === tab ? 'btn btn-primary' : 'btn';
+      });
+      refreshAdminAll();
+      syncMusicBarToViewport();
+    }
+
+    function openUserPreviewFromAdmin() {
+      closeUserDotsPopover();
+      applySavedThemeMode(false);
+      const user = getActiveAuthenticatedUser();
+      if (user) {
+        syncTopUserHeader(user);
+        syncRoleDrawerButton(user);
+      }
+      showUserTab('beranda');
+      document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'));
+      document.getElementById('page-user').classList.add('active');
+      updateMusicBarVisibility('page-user');
+    }
+
+    function refreshAdminAll() {
+      const db = getDB();
+      const regularUsers = (db.users || []).filter((u) => u.role === 'user');
+      const available = (db.products || []).filter((p) => p.stockStatus === 'Tersedia').length;
+      const categories = new Set((db.products || []).map((p) => p.category)).size;
+
+      document.getElementById('stat-users').textContent = regularUsers.length;
+      document.getElementById('stat-products').textContent = (db.products || []).length;
+      document.getElementById('stat-available').textContent = available;
+      document.getElementById('stat-categories').textContent = categories;
+
+      renderAdminProducts();
+      renderAdminMusic();
+      renderAdminUsers();
+      fillSettingsForm();
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function compressImageDataURL(dataUrl, maxWidth = 1080, quality = 0.8) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    async function readMediaFileSmart(file) {
+      const raw = await readFileAsDataURL(file);
+      const isGif = file.type === 'image/gif' || file.name.toLowerCase().endsWith('.gif');
+      const isImage = (file.type || '').startsWith('image/');
+      if (isImage && !isGif && raw.length > 650000) {
+        return await compressImageDataURL(raw, 1080, 0.78);
+      }
+      return raw;
+    }
+
+    document.getElementById('product-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isStaffRole(getActiveAuthenticatedUser())) return;
+      const db = getDB();
+      const editId = Number(document.getElementById('prod-id').value || 0);
+      const file = document.getElementById('prod-image').files[0];
+
+      let imgData = editId ? (db.products.find((x) => x.id === editId)?.image || DEFAULT_PROD_IMG) : DEFAULT_PROD_IMG;
+      if (file) {
+        if (file.size > 2 * 1024 * 1024) {
+          showToast('Ukuran gambar maksimal 2MB untuk penyimpanan lokal.', 'error');
+          return;
+        }
+        imgData = await readMediaFileSmart(file);
+      }
+
+      const payload = {
+        title: document.getElementById('prod-title').value.trim(),
+        category: document.getElementById('prod-category').value,
+        price: Math.max(0, Number(document.getElementById('prod-price').value) || 0),
+        stockStatus: document.getElementById('prod-status').value,
+        description: document.getElementById('prod-desc').value.trim(),
+        isPopular: document.getElementById('prod-popular').checked,
+        image: sanitizeMediaUrl(imgData, DEFAULT_PROD_IMG)
+      };
+
+      if (editId) {
+        db.products = db.products.map((p) => (p.id === editId ? { ...p, ...payload } : p));
+        if (!saveDB(db)) return;
+        showToast('Produk berhasil diperbarui!', 'success');
+      } else {
+        const nextId = db.products.reduce((m, x) => Math.max(m, x.id), 0) + 1;
+        db.products.unshift({ id: nextId, ...payload, createdAt: Date.now() });
+        if (!saveDB(db)) return;
+        showToast('Produk baru ditambahkan!', 'success');
+      }
+
+      resetProductForm();
+      refreshAdminAll();
+      renderUserHomeAndCatalog();
+    });
+
+    function editProduct(id) {
+      if (!isStaffRole(getActiveAuthenticatedUser())) return;
+      const p = (getDB().products || []).find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('prod-id').value = p.id;
+      document.getElementById('prod-title').value = p.title;
+      document.getElementById('prod-category').value = p.category;
+      document.getElementById('prod-price').value = p.price;
+      document.getElementById('prod-status').value = p.stockStatus;
+      document.getElementById('prod-desc').value = p.description;
+      document.getElementById('prod-popular').checked = !!p.isPopular;
+      document.getElementById('prod-form-title').textContent = `Edit Produk #${p.id}`;
+      document.getElementById('prod-submit-btn').textContent = 'Update Produk';
+      window.scrollTo(0, 0);
+    }
+
+    function deleteProduct(id) {
+      if (!isStaffRole(getActiveAuthenticatedUser())) return;
+      const db = getDB();
+      db.products = (db.products || []).filter((p) => p.id !== id);
+      saveDB(db);
+      showToast('Produk dihapus.', 'success');
+      refreshAdminAll();
+      renderUserHomeAndCatalog();
+    }
+
+    function resetProductForm() {
+      document.getElementById('product-form').reset();
+      document.getElementById('prod-id').value = '';
+      document.getElementById('prod-form-title').textContent = 'Tambah Produk Baru';
+      document.getElementById('prod-submit-btn').textContent = 'Simpan Produk';
+    }
+
+    function renderAdminProducts() {
+      const products = getDB().products || [];
+      document.getElementById('admin-products-tbody').innerHTML = products.map((p) => `
+        <tr>
+          <td translate="no"><b>${escapeHTML(p.title)}</b></td>
+          <td>${escapeHTML(p.category)}</td>
+          <td translate="no">${formatIDR(p.price)}</td>
+          <td>${escapeHTML(p.stockStatus)}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-sm" onclick="editProduct(${p.id})">Edit</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('music-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isStaffRole(getActiveAuthenticatedUser())) return;
+      const audioFile = document.getElementById('mus-audio').files[0];
+      const coverFile = document.getElementById('mus-cover').files[0];
+      if (!audioFile) return;
+
+      const audioUrl = await readFileAsDataURL(audioFile);
+      const coverUrl = coverFile ? await readMediaFileSmart(coverFile) : DEFAULT_COVER;
+
+      const db = getDB();
+      const nextId = 'local_' + (Date.now() + Math.floor(Math.random() * 1000));
+      db.tracks.push({
+        id: nextId,
+        title: document.getElementById('mus-title').value.trim(),
+        artist: document.getElementById('mus-artist').value.trim(),
+        sortOrder: Number(document.getElementById('mus-order').value) || 0,
+        audioUrl: sanitizeMediaUrl(audioUrl, ''),
+        coverUrl: sanitizeMediaUrl(coverUrl, DEFAULT_COVER)
+      });
+      db.tracks.sort((a, b) => a.sortOrder - b.sortOrder);
+      if (!saveDB(db)) return;
+
+      e.target.reset();
+      showToast('Lagu ditambahkan ke playlist!', 'success');
+      refreshAdminAll();
+      renderMusicPageList();
+      renderDrawerList();
+    });
+
+    function deleteTrack(id) {
+      if (!isStaffRole(getActiveAuthenticatedUser())) return;
+      const db = getDB();
+      db.tracks = (db.tracks || []).filter((t) => String(t.id) !== String(id));
+      saveDB(db);
+      showToast('Lagu dihapus dari playlist.', 'success');
+      refreshAdminAll();
+      renderMusicPageList();
+      renderDrawerList();
+    }
+
+    function renderAdminMusic() {
+      const tracks = getDB().tracks || [];
+      document.getElementById('admin-music-tbody').innerHTML = tracks.map((t, idx) => `
+        <tr>
+          <td translate="no">${idx + 1}</td>
+          <td><img src="${sanitizeMediaUrl(t.coverUrl, DEFAULT_COVER)}" style="width:38px;height:38px;border-radius:8px;object-fit:cover;" /></td>
+          <td translate="no">${escapeHTML(t.title)}</td>
+          <td translate="no">${escapeHTML(t.artist)}</td>
+          <td><button type="button" class="btn btn-sm btn-danger" onclick="deleteTrack('${escapeHTML(String(t.id))}')">Hapus</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" style="color:var(--muted);">Belum ada musik.</td></tr>';
+    }
+
+    let activeDotsUserId = null;
+    let selectedAssignRole = 'owner';
+
+    function closeUserDotsPopover() {
+      const pop = document.getElementById('user-dots-popover');
+      if (pop) {
+        pop.classList.remove('open');
+        pop.innerHTML = '';
+      }
+      activeDotsUserId = null;
+    }
+
+    function openUserDotsMenu(ev, targetUserId) {
+      ev.stopPropagation();
+      const actor = getActiveAuthenticatedUser();
+      if (!isOwnerRole(actor)) return;
+
+      const db = getDB();
+      const target = (db.users || []).find((u) => u.id === targetUserId);
+      if (!target || target.role === 'owner') return;
+
+      if (activeDotsUserId === targetUserId) {
+        closeUserDotsPopover();
+        return;
+      }
+
+      activeDotsUserId = targetUserId;
+      const pop = document.getElementById('user-dots-popover');
+      const suspendLabel = target.status === 'active' ? 'Suspend' : 'Aktifkan';
+      pop.innerHTML = `
+        <button type="button" class="dots-menu-item" onclick="openRoleAssignModal(${target.id})">Ubah Role</button>
+        <button type="button" class="dots-menu-item" onclick="toggleUserStatus(${target.id});closeUserDotsPopover();">${suspendLabel}</button>
+        <button type="button" class="dots-menu-item danger" onclick="deleteUserAccount(${target.id});closeUserDotsPopover();">Hapus Akun</button>
+      `;
+
+      const rect = ev.currentTarget.getBoundingClientRect();
+      pop.style.top = `${Math.min(window.innerHeight - 135, rect.bottom + 6)}px`;
+      pop.style.left = `${Math.max(12, rect.left - 140)}px`;
+      pop.classList.add('open');
+    }
+
+    function deleteUserAccount(targetUserId) {
+      const actor = getActiveAuthenticatedUser();
+      if (!isOwnerRole(actor)) {
+        showToast('Hanya Owner yang dapat menghapus akun pengguna.', 'error');
+        return;
+      }
+
+      const db = getDB();
+      const target = (db.users || []).find((u) => u.id === targetUserId);
+      if (!target || target.role === 'owner') return;
+
+      db.users = (db.users || []).filter((u) => u.id !== targetUserId);
+      saveDB(db);
+      renderAdminUsers();
+      refreshAdminAll();
+      showToast(`Akun ${target.username} berhasil dihapus.`, 'success');
+    }
+
+    function selectGlassRoleChoice(roleVal) {
+      selectedAssignRole = roleVal;
+      document.querySelectorAll('#role-glass-picker .role-glass-option').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.role === roleVal);
+      });
+    }
+
+    function openRoleAssignModal(targetUserId) {
+      closeUserDotsPopover();
+      const actor = getActiveAuthenticatedUser();
+      if (!isOwnerRole(actor)) {
+        showToast('Hanya Owner yang dapat mengubah role pengguna.', 'error');
+        return;
+      }
+
+      const db = getDB();
+      const target = (db.users || []).find((u) => u.id === targetUserId);
+      if (!target || target.role === 'owner') return;
+
+      activeAccountMode = 'role';
+      selectedAssignRole = target.role === 'admin' ? 'admin' : 'owner';
+
+      document.getElementById('acc-modal-title').textContent = `Ubah Role (${target.username})`;
+      document.getElementById('account-edit-form').innerHTML = `
+        <div id="role-glass-picker" class="role-glass-group">
+          <button type="button" class="role-glass-option ${selectedAssignRole === 'owner' ? 'active' : ''}" data-role="owner" onclick="selectGlassRoleChoice('owner')">
+            <span translate="no">owner</span>
+            <span class="role-glass-radio"></span>
+          </button>
+          <button type="button" class="role-glass-option ${selectedAssignRole === 'admin' ? 'active' : ''}" data-role="admin" onclick="selectGlassRoleChoice('admin')">
+            <span translate="no">admin</span>
+            <span class="role-glass-radio"></span>
+          </button>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-sm" onclick="closeAccountModal()">Batal</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="saveAssignedUserRole(${target.id})">Simpan Role</button>
+        </div>
+      `;
+      document.getElementById('account-modal').classList.add('show');
+    }
+
+    function saveAssignedUserRole(targetUserId) {
+      const actor = getActiveAuthenticatedUser();
+      if (!isOwnerRole(actor)) {
+        showToast('Hanya Owner yang dapat mengubah role pengguna.', 'error');
+        return;
+      }
+
+      const chosenRole = selectedAssignRole;
+      if (chosenRole !== 'owner' && chosenRole !== 'admin') return;
+
+      const db = getDB();
+      const idx = db.users.findIndex((u) => u.id === targetUserId);
+      if (idx < 0 || db.users[idx].role === 'owner') return;
+
+      db.users[idx].role = chosenRole;
+      saveDB(db);
+      closeAccountModal();
+      renderAdminUsers();
+      showToast(`Role ${db.users[idx].username} diubah menjadi ${chosenRole}.`, 'success');
+    }
+
+    function renderAdminUsers() {
+      const actor = getActiveAuthenticatedUser();
+      const actorIsOwner = isOwnerRole(actor);
+      const q = (document.getElementById('user-search').value || '').toLowerCase().trim();
+      const users = (getDB().users || []).filter((u) => !q || u.username.toLowerCase().includes(q));
+
+      document.getElementById('admin-users-tbody').innerHTML = users.map((u) => {
+        let actionCell = '<span style="color:var(--muted);font-size:0.8rem;">-</span>';
+        if (u.role === 'owner') {
+          actionCell = '<span style="color:var(--muted);font-size:0.8rem;">Akun Owner</span>';
+        } else if (actorIsOwner) {
+          actionCell = `
+            <div class="user-action-menu-wrap">
+              <button type="button" class="dots-action-btn" title="Aksi Pengguna" aria-label="Aksi Pengguna" onclick="openUserDotsMenu(event, ${u.id})">⋮</button>
+            </div>
+          `;
+        } else if (actor && actor.role === 'admin') {
+          actionCell = `<button type="button" class="btn btn-sm" onclick="toggleUserStatus(${u.id})">${u.status === 'active' ? 'Suspend' : 'Aktifkan'}</button>`;
+        }
+
+        return `
+          <tr>
+            <td translate="no">#${u.id}</td>
+            <td translate="no"><b>${escapeHTML(u.username)}</b></td>
+            <td translate="no">${escapeHTML(u.role)}</td>
+            <td translate="no">${new Date(u.createdAt).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' })}</td>
+            <td><span class="badge ${u.status === 'active' ? '' : 'badge-out'}" translate="no">${escapeHTML(u.status)}</span></td>
+            <td>${actionCell}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleUserStatus(userId) {
+      if (!isStaffRole(getActiveAuthenticatedUser())) return;
+      const db = getDB();
+      db.users = (db.users || []).map((u) => {
+        if (u.id === userId && u.role !== 'owner') {
+          return { ...u, status: u.status === 'active' ? 'suspended' : 'active' };
+        }
+        return u;
+      });
+      saveDB(db);
+      showToast('Status pengguna diperbarui.', 'success');
+      renderAdminUsers();
+    }
+
+    document.getElementById('broadcast-info-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sender = getActiveAuthenticatedUser();
+      if (!isStaffRole(sender)) {
+        showToast('Hanya Owner atau Admin yang boleh mengirim informasi!', 'error');
+        return;
+      }
+
+      const title = document.getElementById('bcast-title').value.trim();
+      const message = document.getElementById('bcast-message').value.trim();
+      if (!title || !message) return;
+
+      const db = getDB();
+      const now = Date.now();
+      if (!Array.isArray(db.announcements)) db.announcements = [];
+      db.announcements.unshift({
+        id: 'ann_' + now,
+        title,
+        message,
+        senderName: sender.displayName || sender.username,
+        senderRole: sender.role,
+        createdAt: now
+      });
+      db.announcements = db.announcements.slice(0, 30);
+
+      if (!saveDB(db)) return;
+      refreshAnnouncementDot(sender);
+
+      e.target.reset();
+      showToast('Informasi berhasil dikirim ke lonceng semua user!', 'success');
+    });
+
+    function applyPreset(primary, neon, bg1, bg2) {
+      document.getElementById('set-primary').value = primary;
+      document.getElementById('set-neon').value = neon;
+      document.getElementById('set-bg1').value = bg1;
+      document.getElementById('set-bg2').value = bg2;
+    }
+
+    function fillSettingsForm() {
+      const s = getDB().settings || {};
+      document.getElementById('set-name').value = s.siteName || '';
+      document.getElementById('set-wa').value = s.whatsapp || '';
+      document.getElementById('set-tg').value = s.telegram || '';
+      document.getElementById('set-primary').value = s.primaryColor || '#7dd3fc';
+      document.getElementById('set-neon').value = s.neonColor || '#38bdf8';
+      document.getElementById('set-bg1').value = s.bgStart || '#030712';
+      document.getElementById('set-bg2').value = s.bgEnd || '#0d2342';
+      const infoInp = document.getElementById('set-info');
+      if (infoInp) {
+        infoInp.value = PERMANENT_WELCOME_TEXT;
+        infoInp.readOnly = true;
+      }
+    }
+
+    document.getElementById('settings-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isStaffRole(getActiveAuthenticatedUser())) return;
+      setLoading(true);
+      try {
+        const db = getDB();
+        const logoFile = document.getElementById('set-logo').files[0];
+        const bannerFile = document.getElementById('set-banner-media').files[0];
+
+        let logoData = db.settings.logo || '';
+        if (logoFile) {
+          logoData = await readMediaFileSmart(logoFile);
+        }
+
+        let bannerUrl = db.settings.bannerUrl || '';
+        let bannerType = db.settings.bannerType || '';
+        if (bannerFile) {
+          if (bannerFile.size > 4 * 1024 * 1024) {
+            showToast('Ukuran media banner maksimal 4MB.', 'error');
+            setLoading(false);
+            return;
+          }
+          bannerUrl = await readMediaFileSmart(bannerFile);
+          bannerType = (bannerFile.type || '').startsWith('video/') ? 'video' : 'image';
+        }
+
+        const nextSettings = {
+          ...db.settings,
+          siteName: document.getElementById('set-name').value.trim() || 'REYY PRODUK',
+          whatsapp: document.getElementById('set-wa').value.trim(),
+          telegram: document.getElementById('set-tg').value.trim(),
+          primaryColor: document.getElementById('set-primary').value,
+          neonColor: document.getElementById('set-neon').value,
+          bgStart: document.getElementById('set-bg1').value,
+          bgEnd: document.getElementById('set-bg2').value,
+          storeInfo: PERMANENT_WELCOME_TEXT,
+          logo: sanitizeMediaUrl(logoData, ''),
+          bannerUrl: sanitizeMediaUrl(bannerUrl, ''),
+          bannerType
+        };
+
+        try {
+          localStorage.setItem(DB_KEY, JSON.stringify({ ...db, settings: nextSettings }));
+        } catch (_) {
+          showToast('Ukuran file terlalu besar untuk penyimpanan browser. Gunakan file lebih kecil!', 'error');
+          setLoading(false);
+          return;
+        }
+
+        document.getElementById('set-banner-media').value = '';
+        if (document.getElementById('set-logo')) document.getElementById('set-logo').value = '';
+
+        applySettings();
+        renderUserHomeAndCatalog();
+        showToast('Pengaturan & banner website tersimpan!', 'success');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    const audioEl = new Audio();
+    let activePlaylist = [];
+    let currentTrackIdx = 0;
+
+    let pageMusicTab = 'all';
+    let pageSearchedTracks = [];
+    let pageSearchTimer = null;
+
+    let drawerMusicTab = 'all';
+    let drawerSearchedTracks = [];
+    let drawerSearchTimer = null;
+
+    function toggleMusicDrawer() {
+      const drawer = document.getElementById('music-drawer');
+      drawer.classList.toggle('open');
+      if (drawer.classList.contains('open')) {
+        renderDrawerList();
+      }
+      syncMusicBarToViewport();
+    }
+
+    function isFavorite(trackId) {
+      return (getDB().favorites || []).some((f) => String(f.id) === String(trackId));
+    }
+
+    function toggleFavorite(ev, track) {
+      ev.stopPropagation();
+      const db = getDB();
+      const exists = db.favorites.some((f) => String(f.id) === String(track.id));
+      if (exists) {
+        db.favorites = db.favorites.filter((f) => String(f.id) !== String(track.id));
+      } else {
+        db.favorites.push(track);
+      }
+      saveDB(db);
+      renderMusicPageList();
+      renderDrawerList();
+    }
+
+    function setMusicTab(tab) {
+      pageMusicTab = tab;
+      ['all', 'search', 'fav'].forEach((t) => {
+        document.getElementById(`mtab-${t}`).classList.toggle('active', t === tab);
+      });
+      renderMusicPageList();
+    }
+
+    function onMusicSearchInput(val) {
+      const q = val.trim();
+      clearTimeout(pageSearchTimer);
+      if (!q) {
+        pageSearchedTracks = [];
+        document.getElementById('music-search-status').textContent = '';
+        renderMusicPageList();
+        return;
+      }
+      if (pageMusicTab !== 'search') setMusicTab('search');
+      document.getElementById('music-search-status').textContent = 'Mencari...';
+      pageSearchTimer = setTimeout(async () => {
+        pageSearchedTracks = await fetchMusicFromAPI(q);
+        document.getElementById('music-search-status').textContent = `${pageSearchedTracks.length}`;
+        renderMusicPageList();
+      }, 350);
+    }
+
+    function getPageDisplayedTracks() {
+      const db = getDB();
+      const q = (document.getElementById('music-search-input').value || '').toLowerCase().trim();
+      const localTracks = db.tracks || [];
+      if (pageMusicTab === 'fav') {
+        const favs = db.favorites || [];
+        return q ? favs.filter((t) => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q)) : favs;
+      }
+      if (pageMusicTab === 'search') {
+        const matchedLocal = q ? localTracks.filter((t) => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q)) : [];
+        return [...matchedLocal, ...pageSearchedTracks];
+      }
+      return q ? localTracks.filter((t) => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q)) : localTracks;
+    }
+
+    function renderMusicPageList() {
+      const list = getPageDisplayedTracks();
+      const container = document.getElementById('music-track-list');
+      if (!container) return;
+      if (!list.length) {
+        container.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:0.86rem;">${
+          pageMusicTab === 'search' ? 'Ketik judul lagu atau artis di atas untuk mencari lagu.' : 'Belum ada lagu di bagian ini.'
+        }</div>`;
+        return;
+      }
+      container.innerHTML = list.map((t, idx) => {
+        const isCur = activePlaylist[currentTrackIdx] && String(activePlaylist[currentTrackIdx].id) === String(t.id);
+        const fav = isFavorite(t.id);
+        const encodedTrack = encodeURIComponent(JSON.stringify(t));
+        const safeCover = sanitizeMediaUrl(t.coverUrl, DEFAULT_COVER);
+        return `
+          <div class="track-item ${isCur ? 'playing' : ''}" onclick="playFromPageList(${idx})">
+            <img src="${safeCover}" style="width:42px;height:42px;border-radius:10px;object-fit:cover;" />
+            <div class="track-info">
+              <div class="track-name" translate="no">${escapeHTML(t.title)}</div>
+              <div class="track-sub" translate="no">${escapeHTML(t.artist)}</div>
+            </div>
+            <button type="button" class="fav-btn" title="Favorit" onclick="toggleFavorite(event, JSON.parse(decodeURIComponent('${encodedTrack}')))">${fav ? HEART_FILLED_SVG : HEART_EMPTY_SVG}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function playFromPageList(idx) {
+      const list = getPageDisplayedTracks();
+      if (!list.length) return;
+      activePlaylist = list;
+      loadTrack(idx, true);
+    }
+
+    function setDrawerTab(tab) {
+      drawerMusicTab = tab;
+      ['all', 'search', 'fav'].forEach((t) => {
+        document.getElementById(`dtab-${t}`).classList.toggle('active', t === tab);
+      });
+      renderDrawerList();
+    }
+
+    function onDrawerSearchInput(val) {
+      const q = val.trim();
+      clearTimeout(drawerSearchTimer);
+      if (!q) {
+        drawerSearchedTracks = [];
+        document.getElementById('drawer-search-status').textContent = '';
+        renderDrawerList();
+        return;
+      }
+      if (drawerMusicTab !== 'search') setDrawerTab('search');
+      document.getElementById('drawer-search-status').textContent = 'Mencari...';
+      drawerSearchTimer = setTimeout(async () => {
+        drawerSearchedTracks = await fetchMusicFromAPI(q);
+        document.getElementById('drawer-search-status').textContent = `${drawerSearchedTracks.length}`;
+        renderDrawerList();
+      }, 350);
+    }
+
+    function getDrawerDisplayedTracks() {
+      const db = getDB();
+      const q = (document.getElementById('drawer-search-input').value || '').toLowerCase().trim();
+      const localTracks = db.tracks || [];
+      if (drawerMusicTab === 'fav') {
+        const favs = db.favorites || [];
+        return q ? favs.filter((t) => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q)) : favs;
+      }
+      if (drawerMusicTab === 'search') {
+        const matchedLocal = q ? localTracks.filter((t) => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q)) : [];
+        return [...matchedLocal, ...drawerSearchedTracks];
+      }
+      return q ? localTracks.filter((t) => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q)) : localTracks;
+    }
+
+    function renderDrawerList() {
+      const list = getDrawerDisplayedTracks();
+      const container = document.getElementById('drawer-track-list');
+      if (!container) return;
+      if (!list.length) {
+        container.innerHTML = `<div style="padding:16px;text-align:center;color:var(--muted);font-size:0.84rem;">${
+          drawerMusicTab === 'search' ? 'Ketik judul lagu atau artis di atas untuk mencari lagu.' : 'Belum ada lagu di bagian ini.'
+        }</div>`;
+        return;
+      }
+      container.innerHTML = list.map((t, idx) => {
+        const isCur = activePlaylist[currentTrackIdx] && String(activePlaylist[currentTrackIdx].id) === String(t.id);
+        const fav = isFavorite(t.id);
+        const encodedTrack = encodeURIComponent(JSON.stringify(t));
+        const safeCover = sanitizeMediaUrl(t.coverUrl, DEFAULT_COVER);
+        return `
+          <div class="track-item ${isCur ? 'playing' : ''}" onclick="playFromDrawerList(${idx})">
+            <img src="${safeCover}" style="width:40px;height:40px;border-radius:10px;object-fit:cover;" />
+            <div class="track-info">
+              <div class="track-name" translate="no">${escapeHTML(t.title)}</div>
+              <div class="track-sub" translate="no">${escapeHTML(t.artist)}</div>
+            </div>
+            <button type="button" class="fav-btn" title="Favorit" onclick="toggleFavorite(event, JSON.parse(decodeURIComponent('${encodedTrack}')))">${fav ? HEART_FILLED_SVG : HEART_EMPTY_SVG}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function playFromDrawerList(idx) {
+      const list = getDrawerDisplayedTracks();
+      if (!list.length) return;
+      activePlaylist = list;
+      loadTrack(idx, true);
+    }
+
+    async function fetchMusicFromAPI(query) {
+      try {
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=20`;
+        const res = await fetch(url);
+        const data = await res.json();
+        return (data.results || [])
+          .filter((item) => item.previewUrl && /^https?:/i.test(item.previewUrl))
+          .map((item) => ({
+            id: 'api_' + item.trackId,
+            title: item.trackName || 'Lagu',
+            artist: item.artistName || 'Artis',
+            audioUrl: item.previewUrl,
+            coverUrl: sanitizeMediaUrl((item.artworkUrl100 || '').replace('100x100', '200x200'), DEFAULT_COVER)
+          }));
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function updatePlayBtn() {
+      document.getElementById('play-pause-btn').innerHTML = audioEl.paused ? PLAY_SVG : PAUSE_SVG;
+    }
+
+    function loadTrack(idx, playAfter = true) {
+      if (!activePlaylist.length) {
+        activePlaylist = getDB().tracks || [];
+      }
+      if (!activePlaylist.length) return;
+      currentTrackIdx = (idx + activePlaylist.length) % activePlaylist.length;
+      const t = activePlaylist[currentTrackIdx];
+      const safeAudio = sanitizeMediaUrl(t.audioUrl, '');
+      if (!safeAudio) return;
+      audioEl.src = safeAudio;
+      document.getElementById('player-title').textContent = t.title;
+      document.getElementById('player-artist').textContent = t.artist;
+      document.getElementById('player-cover').src = sanitizeMediaUrl(t.coverUrl, DEFAULT_COVER);
+      if (playAfter) {
+        audioEl.play().then(updatePlayBtn).catch(() => {});
+      } else {
+        updatePlayBtn();
+      }
+      renderMusicPageList();
+      renderDrawerList();
+    }
+
+    function togglePlay() {
+      if (!activePlaylist.length) {
+        activePlaylist = getDB().tracks || [];
+      }
+      if (!activePlaylist.length) {
+        document.getElementById('music-drawer').classList.add('open');
+        setDrawerTab('search');
+        renderDrawerList();
+        document.getElementById('drawer-search-input').focus();
+        showToast('Ketik judul lagu di kolom cari untuk memutar musik.', 'success');
+        return;
+      }
+      if (!audioEl.src) loadTrack(currentTrackIdx, false);
+      if (audioEl.paused) {
+        audioEl.play().then(updatePlayBtn).catch(() => {});
+      } else {
+        audioEl.pause();
+        updatePlayBtn();
+      }
+    }
+
+    function nextTrack() { loadTrack(currentTrackIdx + 1, true); }
+    function prevTrack() { loadTrack(currentTrackIdx - 1, true); }
+
+    document.getElementById('volume-slider').addEventListener('input', (e) => {
+      audioEl.volume = Number(e.target.value);
+    });
+
+    document.getElementById('progress-slider').addEventListener('input', (e) => {
+      if (audioEl.duration) {
+        audioEl.currentTime = (Number(e.target.value) / 100) * audioEl.duration;
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (audioEl.duration) {
+        document.getElementById('progress-slider').value = String((audioEl.currentTime / audioEl.duration) * 100);
+      }
+    });
+
+    audioEl.addEventListener('ended', nextTrack);
+    audioEl.addEventListener('play', updatePlayBtn);
+    audioEl.addEventListener('pause', updatePlayBtn);
+
+    document.addEventListener('focusin', (e) => {
+      if (isTextInputElement(e.target)) {
+        const drawer = document.getElementById('music-drawer');
+        if (drawer && !drawer.contains(e.target)) {
+          drawer.classList.remove('open');
+        }
+        scheduleKeyboardStateCheck();
+      }
+    });
+
+    document.addEventListener('focusout', () => {
+      setTimeout(scheduleKeyboardStateCheck, 140);
+    });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        setTimeout(scheduleKeyboardStateCheck, 80);
+      });
+    }
+    window.addEventListener('resize', scheduleKeyboardStateCheck);
+
+    (async () => {
+      initEyeButtons();
+      updatePlayBtn();
+      refreshAllGreetings();
+      setInterval(refreshAllGreetings, 30000);
+
+      await initDatabase();
+      applySavedThemeMode(false);
+      applySettings();
+      activePlaylist = getDB().tracks || [];
+      if (activePlaylist.length) loadTrack(0, false);
+
+      const user = getActiveAuthenticatedUser();
+      if (user) {
+        showUserTab('beranda');
+        goPage('page-user');
+        return;
+      }
+      updateMusicBarVisibility('page-landing');
+    })();
+  </script>
+</body>
+</html>
